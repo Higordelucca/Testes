@@ -1,0 +1,599 @@
+3 frames in 277.0 ms (92.3 ms a frame); 314111 events
+
+frame of 103.8 ms, present on 17816 (victory-image-b99f876b74d4a77f+0x2215ea1): the chain it came out of, by cause
+    35.79 ms  record: descriptor tables
+    20.29 ms  outside our spans on 18396 "victory-aside"
+     6.09 ms  recording: inside our list calls
+     5.97 ms  record: bind shader resources
+     3.20 ms  beside: the heap's views
+     2.98 ms  landing: spread over threads
+     2.91 ms  record: State::execute_indirect
+     2.88 ms  outside our spans on 4724 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     2.76 ms  record: resource readiness and refresh
+     1.97 ms  landing: what is to be looked through
+     1.90 ms  record: with_state_on
+     1.67 ms  record: MakeResident
+     1.33 ms  outside our spans on 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     1.28 ms  record: indirect batch
+     1.19 ms  recording: between list calls (the caller's code)
+     1.19 ms  record: texture upload prep
+     1.16 ms  woken, not running yet
+     1.12 ms  record: graphics prepare
+     0.97 ms  landing: read-backs, telling the title
+     0.89 ms  outside our spans on 13048 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.87 ms  resetting a host list
+     0.80 ms  closing a host list
+     0.72 ms  a landing's job
+     0.60 ms  record: State::dispatch
+
+frame of 95.2 ms, present on 17816 (victory-image-b99f876b74d4a77f+0x2215ea1): the chain it came out of, by cause
+    28.58 ms  the card running submissions
+    24.74 ms  record: descriptor tables
+     5.53 ms  landing: what is to be looked through
+     4.13 ms  a texture's refresh
+     3.63 ms  recording: inside our list calls
+     3.33 ms  a wait nobody seen here ended (WaitOnAddress)
+     3.27 ms  record: bind shader resources
+     2.26 ms  outside our spans on 10952 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     2.09 ms  landing: read-backs, telling the title
+     2.00 ms  record: resource readiness and refresh
+     1.59 ms  record: State::execute_indirect
+     1.41 ms  outside our spans on 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.91 ms  record: with_state_on
+     0.86 ms  resetting a host list
+     0.76 ms  submit: the lists' steps
+     0.74 ms  closing a host list
+     0.72 ms  woken, not running yet
+     0.71 ms  a landing's job
+     0.68 ms  record: State::dispatch
+     0.66 ms  recording: between list calls (the caller's code)
+     0.57 ms  a copy's refresh
+     0.47 ms  record: graphics prepare
+     0.46 ms  record: indirect batch
+     0.43 ms  the card was done, the wait not over yet
+
+frame of 78.0 ms, present on 17816 (victory-image-b99f876b74d4a77f+0x2215ea1): the chain it came out of, by cause
+    27.61 ms  the card running submissions
+    20.63 ms  record: descriptor tables
+     4.10 ms  landing: what is to be looked through
+     3.29 ms  record: bind shader resources
+     3.26 ms  recording: inside our list calls
+     1.49 ms  record: State::execute_indirect
+     1.34 ms  outside our spans on 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     1.18 ms  outside our spans on 13048 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     1.13 ms  record: with_state_on
+     1.13 ms  landing: read-backs, telling the title
+     1.13 ms  a landing's job
+     0.90 ms  resetting a host list
+     0.74 ms  record: resource readiness and refresh
+     0.70 ms  woken, not running yet
+     0.65 ms  recording: between list calls (the caller's code)
+     0.63 ms  closing a host list
+     0.63 ms  record: MakeResident
+     0.60 ms  record: State::dispatch
+     0.58 ms  outside our spans on 13932 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.51 ms  a copy's refresh
+     0.46 ms  record: graphics prepare
+     0.46 ms  record: indirect batch
+     0.43 ms  submit: the lists' steps
+     0.41 ms  landing: copies in the card's memory
+
+the chain back through all frames, per frame, by cause
+    51.19 ms  the card running submissions
+    13.81 ms  sent, the card not started yet
+     7.16 ms  record: descriptor tables
+     2.95 ms  landing: what is to be looked through
+     1.90 ms  the card between submissions
+     1.42 ms  a texture's refresh
+     1.17 ms  recording: inside our list calls
+     1.15 ms  record: bind shader resources
+     1.11 ms  a wait nobody seen here ended (WaitOnAddress)
+     1.07 ms  landing: read-backs, telling the title
+     1.05 ms  outside our spans on 14980 "victory-under-1"
+     0.64 ms  a landing's job
+     0.55 ms  record: State::execute_indirect
+     0.48 ms  outside our spans on 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.40 ms  submit: the lists' steps
+     0.39 ms  outside our spans on 13048 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.39 ms  record: with_state_on
+     0.38 ms  woken, not running yet
+     0.36 ms  a copy's refresh
+     0.31 ms  resetting a host list
+     0.29 ms  closing a host list
+     0.26 ms  submit: copies in the card's memory
+     0.26 ms  copies in the card's memory: the list
+     0.25 ms  record: resource readiness and refresh
+     0.24 ms  refreshes of copies
+     0.24 ms  recording: between list calls (the caller's code)
+     0.21 ms  record: MakeResident
+     0.20 ms  record: State::dispatch
+     0.20 ms  ExecuteCommandLists
+     0.20 ms  landing: copies in the card's memory
+     0.19 ms  outside our spans on 13932 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.17 ms  record: graphics prepare
+     0.16 ms  record: indirect batch
+     0.14 ms  the card's copy queue
+     0.14 ms  landing: fetching pieces
+     0.14 ms  the card was done, the wait not over yet
+     0.10 ms  outside our spans on 13944 "victory-relay"
+     0.10 ms  work spread over threads
+     0.09 ms  landing: spread over threads
+     0.08 ms  outside our spans on 10952 (victory-image-b99f876b74d4a77f+0x2215ea1)
+
+by thread, per frame
+    67.04 ms  the card
+     9.69 ms  13048 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     4.75 ms  13944 "victory-relay"
+     2.59 ms  13932 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     2.03 ms  14996 "victory-submit"
+     1.20 ms  10192 "victory-heap-sync"
+     1.07 ms  14980 "victory-under-1"
+     0.88 ms  13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.86 ms  16672 "victory-wide-0"
+     0.73 ms  10952 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.64 ms  18100 "victory-wide-5"
+     0.27 ms  1588 "victory-land-2"
+     0.25 ms  12944 "victory-under-3"
+     0.12 ms  13044 "victory-under-4"
+     0.06 ms  17816 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.06 ms  8260 "victory-wide-1"
+     0.06 ms  9140 "victory-wide-4"
+     0.01 ms  8604 "victory-wide-2"
+     0.00 ms  14576 "victory-wide-3"
+     0.00 ms  4724 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.00 ms  11320 (victory-image-b99f876b74d4a77f+0x2215ea1)
+
+that chain, oldest first (parts under 0.15 ms left out; ms since the first present)
+      0.00 +  3.13  14980 "victory-under-1"          outside our spans
+      3.49 +  0.17  14996 "victory-submit"           ExecuteCommandLists
+      3.66 + 41.09  the card                         sent, the card not started yet
+     44.75 + 16.01  the card                         the card running submissions
+     60.93 + 12.36  the card                         the card running submissions
+     73.33 + 14.50  the card                         the card running submissions
+     87.84 +  2.60  the card                         the card running submissions
+     90.45 +  0.22  the card                         the card running submissions
+     90.69 +  1.11  the card                         the card between submissions
+     91.80 +  1.46  the card                         the card running submissions
+     93.34 +  0.91  the card                         the card running submissions
+     94.25 +  0.98  the card                         the card between submissions
+     95.23 +  0.60  the card                         the card running submissions
+     95.87 +  0.39  the card                         the card running submissions
+     96.28 +  1.92  the card                         the card running submissions
+     98.20 +  0.17  the card                         the card between submissions
+     98.36 +  1.05  the card                         the card running submissions
+     99.53 +  0.32  the card                         the card running submissions
+     99.85 +  0.71  the card                         the card between submissions
+    100.56 + 15.27  the card                         the card running submissions
+    115.83 +  0.26  the card                         the card was done, the wait not over yet
+    116.16 +  3.79  13944 "victory-relay"            landing: what is to be looked through
+    119.95 +  0.18  13944 "victory-relay"            landing: copies in the card's memory
+    120.12 +  0.18  13944 "victory-relay"            landing: fetching pieces
+    120.36 +  0.25  13944 "victory-relay"            landing: spread over threads
+    120.65 +  2.09  13944 "victory-relay"            landing: read-backs, telling the title
+    122.86 +  0.97  13944 "victory-relay"            landing: what is to be looked through
+    125.75 +  0.21  10952 (victory-image-b99f876b74d4a77f+0x2215ea1) closing a host list
+    126.38 +  3.33  10192 "victory-heap-sync"        a wait nobody seen here ended (WaitOnAddress)
+    129.76 +  0.16  10192 "victory-heap-sync"        the heaps' records, early
+    130.04 +  0.20  14996 "victory-submit"           submit: the lists' steps
+    130.38 +  2.50  16672 "victory-wide-0"           a texture's refresh
+    133.78 +  0.27  14996 "victory-submit"           refreshes of copies
+    134.20 +  0.19  18100 "victory-wide-5"           a copy's refresh
+    134.56 +  1.58  18100 "victory-wide-5"           a texture's refresh
+    136.66 +  0.17  12944 "victory-under-3"          a landing's job
+    136.83 +  0.16  12944 "victory-under-3"          a landing's job
+    137.29 +  0.31  14996 "victory-submit"           copies in the card's memory: the list
+    137.61 +  0.24  14996 "victory-submit"           submit: copies in the card's memory
+    137.85 +  0.28  14996 "victory-submit"           ExecuteCommandLists
+    138.13 +  0.33  the card                         sent, the card not started yet
+    138.45 + 16.58  the card                         the card running submissions
+    155.30 + 12.31  the card                         the card running submissions
+    167.60 +  0.23  the card                         the card between submissions
+    167.84 + 14.75  the card                         the card running submissions
+    182.70 +  2.58  the card                         the card running submissions
+    185.38 +  1.36  the card                         the card between submissions
+    186.75 +  1.93  the card                         the card running submissions
+    188.77 +  0.91  the card                         the card running submissions
+    189.76 +  0.68  the card                         the card running submissions
+    190.45 +  1.71  the card                         the card running submissions
+    192.28 +  1.26  the card                         the card running submissions
+    193.59 +  0.33  the card                         the card running submissions
+    193.92 +  0.18  the card                         the card between submissions
+    194.10 + 16.11  the card                         the card running submissions
+    210.36 +  0.77  13944 "victory-relay"            landing: what is to be looked through
+    211.36 +  2.68  13944 "victory-relay"            landing: what is to be looked through
+    214.04 +  0.24  13944 "victory-relay"            landing: copies in the card's memory
+    214.28 +  0.17  13944 "victory-relay"            landing: fetching pieces
+    214.44 +  0.19  13944 "victory-relay"            the card's copy queue
+    214.67 +  0.19  1588 "victory-land-2"            a landing's job
+    214.86 +  0.21  1588 "victory-land-2"            a landing's job
+    215.12 +  1.13  13944 "victory-relay"            landing: read-backs, telling the title
+    216.32 +  0.61  13944 "victory-relay"            landing: what is to be looked through
+    216.98 +  0.17  13944 "victory-relay"            landing: copies in the card's memory
+    217.21 +  0.18  13944 "victory-relay"            the card's copy queue
+    217.42 +  0.19  1588 "victory-land-2"            a landing's job
+    217.61 +  0.18  1588 "victory-land-2"            a landing's job
+    218.50 +  0.34  14996 "victory-submit"           refreshes of copies
+    218.94 +  0.19  14996 "victory-submit"           a copy's refresh
+    219.23 +  0.29  14996 "victory-submit"           woken, not running yet
+    219.80 +  0.15  14996 "victory-submit"           a copy's refresh
+    220.43 +  0.33  14996 "victory-submit"           copies in the card's memory: the list
+    220.76 +  0.34  14996 "victory-submit"           submit: copies in the card's memory
+    221.10 +  0.16  14996 "victory-submit"           ExecuteCommandLists
+    221.26 + 16.44  the card                         the card running submissions
+    239.57 +  0.15  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    240.07 +  0.39  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) record: with_state_on
+    240.54 +  0.31  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    240.85 +  0.63  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) record: MakeResident
+    241.47 +  0.29  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    243.05 +  0.39  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    244.06 +  0.23  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    248.22 +  0.27  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    250.95 +  0.28  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    251.90 +  0.16  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    257.46 +  0.17  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    259.11 +  0.23  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    259.69 +  0.16  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    260.22 +  0.17  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    261.49 +  0.15  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    261.93 +  0.19  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    262.78 +  0.23  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    265.11 +  0.15  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    271.49 +  0.19  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    273.01 +  0.36  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) record: descriptor tables
+    276.52 +  0.36  13368 (victory-image-b99f876b74d4a77f+0x2215ea1) outside our spans
+
+the card, per frame: 67.51 ms running 19.0 submissions, 24.82 ms idle between them; of the idle time, by what the chain to the next submission was
+     1.42 ms  a texture's refresh
+     1.11 ms  a wait nobody seen here ended (WaitOnAddress)
+     1.05 ms  outside our spans on 14980 "victory-under-1"
+     0.50 ms  a landing's job
+     0.40 ms  submit: the lists' steps
+     0.36 ms  a copy's refresh
+     0.29 ms  woken, not running yet
+     0.29 ms  record: descriptor tables
+     0.26 ms  submit: copies in the card's memory
+     0.26 ms  copies in the card's memory: the list
+     0.24 ms  refreshes of copies
+     0.20 ms  ExecuteCommandLists
+     0.16 ms  landing: what is to be looked through
+     0.10 ms  work spread over threads
+     0.08 ms  recording: inside our list calls
+     0.08 ms  outside our spans on 10952 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.08 ms  closing a host list
+     0.07 ms  a job for another thread
+     0.06 ms  the card's copy queue
+     0.06 ms  the heaps' records, early
+     0.06 ms  landing: copies in the card's memory
+     0.06 ms  record: State::execute_indirect
+     0.05 ms  record: bind shader resources
+     0.04 ms  kernel: VirtualProtect
+     0.04 ms  outside our spans on 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     0.03 ms  copies in the card's memory: what changed
+     0.02 ms  landing: fetching pieces
+     0.02 ms  recording: between list calls (the caller's code)
+     0.02 ms  a scoped job for another thread
+     0.02 ms  the heaps' records, for a submission
+of the card's running, the submissions of the title's compute queues: 17.17 ms in 8.0 (what a host queue of their own could run beside the rest, at most)
+
+threads, per frame: running, waiting in what is wrapped, outermost spans of ours
+    94.3 ran    0.0 waited  14268 "victory-sample"               
+    87.5 ran   12.7 waited  13092 (victory-image-b99f876b74d4a77f+0x2215ea1) 
+    65.0 ran   23.2 waited  10952 (victory-image-b99f876b74d4a77f+0x2215ea1) list calls 57.1, the title's Close 1.5, the title's list Reset 1.0, a fault looked at 0.5, record: title ExecuteIndirect 0.3
+    62.4 ran   24.3 waited  4724 (victory-image-b99f876b74d4a77f+0x2215ea1) list calls 53.4, the title's list Reset 1.1, the title's Close 0.7, a fault looked at 0.7, record: title ExecuteIndirect 0.3
+    57.9 ran   43.8 waited  14996 "victory-submit"               the line: submissions joined 57.5, the line: a submission 1.5, the line: a present 1.3, submit: the lists' steps 0.7, submit: copies in the card's memory 0.4
+    57.5 ran   27.7 waited  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) list calls 48.0, the title's Close 2.1, the title's list Reset 1.2, a fault looked at 0.6, record: title ExecuteIndirect 0.3
+    57.0 ran   29.0 waited  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) list calls 46.5, the title's Close 4.8, the title's list Reset 1.3, a fault looked at 0.8, record: with_state_on 0.3
+    48.1 ran   34.1 waited  11320 (victory-image-b99f876b74d4a77f+0x2215ea1) list calls 37.3, the title's Close 7.3, the title's list Reset 0.8, record: title ExecuteIndirect 0.6, a fault looked at 0.2
+    28.1 ran   65.0 waited  13944 "victory-relay"                landing: read-backs, telling the title 11.0, landing: copies in the card's memory 7.6, landing: what is to be looked through 6.3, landing: the rest 0.3, landing: ranges done with 0.2
+    26.4 ran   67.9 waited  16820 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.3, the title's XMemMapPhysicalPages 0.0
+    23.3 ran   70.0 waited  6264 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.2, the title's XMemMapPhysicalPages 0.2
+    22.5 ran   73.1 waited  16016 "victory XMA decoder"          
+    21.0 ran   70.3 waited  14648 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.2, the title's XMemMapPhysicalPages 0.1
+    20.0 ran   72.0 waited  16944 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.2, the title's XMemMapPhysicalPages 0.0
+    18.8 ran   72.5 waited  16612 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.4, the title's XMemMapPhysicalPages 0.0
+    17.4 ran   73.7 waited  10920 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.2, the title's XMemMapPhysicalPages 0.2
+    14.1 ran   80.1 waited  13368 (victory-image-b99f876b74d4a77f+0x2215ea1) the title's list Reset 1.6, list calls 0.6, the title's Close 0.2, record: with_state 0.1, the title's CopyPageMappings 0.1
+    13.5 ran   80.1 waited  16672 "victory-wide-0"               a scoped job for another thread 11.4, a job for another thread 1.4
+    13.3 ran   80.9 waited  18100 "victory-wide-5"               a scoped job for another thread 10.6, a job for another thread 1.6
+    13.1 ran   81.0 waited  9140 "victory-wide-4"                a scoped job for another thread 10.6, a job for another thread 1.4
+    13.1 ran    0.0 waited  18268 "victory-timeline"             
+    12.8 ran   81.4 waited  8260 "victory-wide-1"                a scoped job for another thread 11.7, a job for another thread 1.4
+    12.7 ran   77.3 waited  5896 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.2, the title's XMemMapPhysicalPages 0.0
+    11.2 ran   76.8 waited  4276 "victory-late-wait"             helper: landed lists reset and given back 14.2
+    11.1 ran   80.2 waited  14576 "victory-wide-3"               a scoped job for another thread 10.2, a job for another thread 2.3
+    10.5 ran   79.6 waited  7632 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.1
+    10.4 ran   80.8 waited  8604 "victory-wide-2"                a scoped job for another thread 9.7, a job for another thread 2.5
+     9.8 ran   80.2 waited  9968 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.2
+     9.6 ran   80.4 waited  7208 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.2
+     9.0 ran   84.1 waited  10192 "victory-heap-sync"            the heaps' records, early 8.9, the heaps' records, for a submission 3.3
+     8.3 ran   78.5 waited  18396 "victory-aside"                beside: the heap's views 8.5
+     7.3 ran   81.8 waited  17316 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.1
+     6.1 ran   81.7 waited  11556 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.1
+     5.4 ran   83.2 waited  11172 (victory-image-b99f876b74d4a77f+0x2215ea1) a fault looked at 0.1
+     4.1 ran   91.4 waited  17816 (victory-image-b99f876b74d4a77f+0x2215ea1) the title's ExecuteCommandLists 0.8, the title's Present 0.0
+     3.9 ran   88.4 waited  12944 "victory-under-3"              a landing's job 2.8
+     3.9 ran   88.3 waited  14980 "victory-under-1"              a landing's job 2.8
+     3.7 ran   88.5 waited  12780 "victory-under-5"              a landing's job 2.6
+     3.7 ran   88.3 waited  6036 "victory-under-2"               a landing's job 2.8
+     3.4 ran   88.4 waited  13044 "victory-under-4"              a landing's job 2.8
+     3.3 ran   83.5 waited  13440 "victory-records-5"            a landing's job 2.8
+     3.1 ran   83.6 waited  13924 "victory-records-3"            a landing's job 2.5
+     3.0 ran   85.7 waited  7848 "victory-land-1"                a landing's job 2.6
+     2.9 ran   82.8 waited  18304 "victory-views-1"              a landing's job 3.7
+     2.8 ran   84.2 waited  16400 "victory-records-4"            a landing's job 2.2
+     2.8 ran   84.0 waited  7628 "victory-records-1"             a landing's job 2.2
+     2.7 ran   85.7 waited  1588 "victory-land-2"                a landing's job 2.6
+     2.7 ran   85.9 waited  15608 "victory-land-3"               a landing's job 2.4
+     2.5 ran   84.3 waited  17280 "victory-records-2"            a landing's job 2.0
+     1.9 ran   85.9 waited  9768 "title-main"                    the title's XMemMapPhysicalPages 0.3
+     1.9 ran   87.5 waited  15764 (victory-image-b99f876b74d4a77f+0x2215ea1) 
+     1.8 ran   81.8 waited  9288 (victory-image-b99f876b74d4a77f+0x2215ea1) 
+     1.6 ran   78.3 waited  17384 "dstorage 3"                   streaming: a request 2.0
+     1.6 ran   81.1 waited  18296 "victory-views-3"              a landing's job 4.5
+     1.6 ran   81.4 waited  18300 "victory-views-2"              a landing's job 4.8
+     1.3 ran   81.3 waited  15292 (victory-image-b99f876b74d4a77f+0x2215ea1) 
+     1.2 ran   80.4 waited  14316 (victory-image-b99f876b74d4a77f+0x2215ea1) the title's XMemMapPhysicalPages 0.5, a fault looked at 0.1, the title's CopyPageMappings 0.0
+     1.0 ran   82.8 waited  3488 (victory-image-b99f876b74d4a77f+0x2215ea1) 
+     0.9 ran   83.9 waited  3180 (victory-image-b99f876b74d4a77f+0x2215ea1) 
+     0.8 ran   78.3 waited  15092 "victory-keys-file"            
+
+spans and kernel calls, all threads, per frame (a span counts what lies in it)
+    222.00 ms in   6236.0, longest   4.91  record: with_state_on
+    175.70 ms in   5768.0, longest   4.85  record: bind shader resources
+    148.78 ms in   7894.7, longest   4.84  record: descriptor tables
+    137.02 ms in   4621.3, longest   4.90  record: graphics prepare
+    136.45 ms in   4215.0, longest   4.91  record: title ExecuteIndirect
+    132.20 ms in   4215.0, longest   4.91  record: State::execute_indirect
+     90.14 ms in    530.7, longest   4.91  a long list call
+     85.52 ms in   2391.0, longest   4.88  record: with_state
+     64.17 ms in    232.7, longest   7.62  a scoped job for another thread
+     57.47 ms in     18.3, longest  27.74  the line: submissions joined
+     45.78 ms in    493.7, longest   5.49  a landing's job
+     44.80 ms in    217.0, longest   7.46  a texture's refresh
+     35.89 ms in   1091.3, longest   4.87  record: State::dispatch
+     30.17 ms in     72.3, longest   8.61  work spread over threads
+     29.46 ms in    388.0, longest   3.44  a copy's refresh
+     23.32 ms in     29.0, longest   8.97  refreshes of copies
+     20.54 ms in     18.7, longest   9.12  submit: refreshes ahead of writes
+     20.15 ms in     72.0, longest   8.15  landing: spread over threads
+     19.50 ms in    897.0, longest   2.51  record: State::draw
+     17.90 ms in    464.0, longest   6.08  resetting a host list
+     17.04 ms in    167.3, longest  13.24  closing a host list
+     16.66 ms in    147.7, longest  13.24  the title's Close
+     15.97 ms in    449.0, longest   2.49  record: State::dispatch_mesh
+     15.23 ms in     19.7, longest  15.41  submit: the lists' steps
+     14.22 ms in     14.7, longest   6.09  helper: landed lists reset and given back
+     10.96 ms in     15.7, longest   5.41  landing: read-backs, telling the title
+     10.72 ms in    197.3, longest   2.13  record: resource readiness and refresh
+     10.54 ms in     36.3, longest   2.38  a job for another thread
+      9.01 ms in     19.3, longest   3.57  submit: copies in the card's memory
+      8.91 ms in     15.7, longest   3.65  the heaps' records, early
+      8.51 ms in      1.0, longest  11.99  beside: the heap's views
+      7.57 ms in    209.0, longest   0.48  the title's list Reset
+      7.56 ms in     13.7, longest   2.10  landing: copies in the card's memory
+      6.28 ms in     14.3, longest   3.79  landing: what is to be looked through
+      6.22 ms in    183.7, longest   3.54  record: indirect batch
+      5.85 ms in      8.7, longest   5.58  streaming: a request
+      5.58 ms in    385.0, longest   1.42  a fault looked at
+      4.94 ms in      9.0, longest   2.06  record: MakeResident
+      4.94 ms in    115.3, longest   2.87  record: State::draw_indexed
+      4.89 ms in     16.7, longest   3.27  copies in the card's memory: taken
+      4.53 ms in     11.0, longest   2.63  textures brought up to date
+      3.77 ms in     19.3, longest   1.55  submit: asking the write watch
+      3.39 ms in     13.7, longest   1.10  landing: merging fetched pieces
+      3.33 ms in     20.0, longest   0.78  the heaps' records, for a submission
+      2.97 ms in     13.3, longest   2.75  lock: descriptor slot generation
+      2.94 ms in     13.7, longest   0.67  landing: fetching pieces
+      2.89 ms in     13.7, longest   1.87  submit: steps given to the card
+      2.80 ms in     63.3, longest   0.30  GetWriteWatch
+      2.75 ms in     17.7, longest   0.52  copies in the card's memory: the list
+      2.60 ms in     39.0, longest   1.41  VirtualProtect
+      2.30 ms in     21.0, longest   2.48  lock: descriptor dynamic allocator
+      2.28 ms in      0.3, longest   6.85  a list waits for the heap's views
+      2.08 ms in      3.7, longest   2.77  submit: the last refreshes
+      2.02 ms in      8.7, longest   4.87  lock: resource host texture
+      2.00 ms in     20.7, longest   0.56  submit: sending
+      1.90 ms in     20.7, longest   0.55  ExecuteCommandLists
+      1.55 ms in      1.0, longest   2.60  the heap pass: textures
+      1.48 ms in      1.3, longest   2.19  the line: a submission
+      1.38 ms in      1.0, longest   2.48  record: early textures and bake
+      1.30 ms in     24.3, longest   0.56  the title's XMemMapPhysicalPages
+      1.29 ms in     15.3, longest   0.90  submit: title bytes under flights' writes
+      1.26 ms in      1.0, longest   1.92  the line: a present
+      1.07 ms in     11.3, longest   1.18  record: texture upload prep
+      1.02 ms in      0.3, longest   3.05  waiting for landings: lists in the air
+      0.93 ms in      4.0, longest   1.66  record: shadow::find_any
+      0.92 ms in     20.7, longest   0.43  submit: gathering what to ask about
+      0.88 ms in      8.0, longest   0.53  steps on the card: the list
+      0.83 ms in     23.7, longest   0.96  record: shader buffer refresh
+      0.77 ms in     18.7, longest   0.13  the title's ExecuteCommandLists
+      0.68 ms in      8.0, longest   0.49  steps on the card: chosen
+      0.67 ms in     85.3, longest   0.06  record: host Dispatch
+      0.62 ms in      8.0, longest   0.41  steps on the card: what holds their bytes
+      0.58 ms in      2.3, longest   1.17  lock: resource placed textures
+      0.51 ms in     48.7, longest   0.28  record: host ExecuteIndirect
+      0.44 ms in      5.7, longest   0.33  steps on the card: the slots
+      0.42 ms in     10.7, longest   0.23  lock: descriptor kept resource
+      0.41 ms in      1.3, longest   0.46  lock: texture staging registry
+      0.37 ms in      1.3, longest   0.46  submit: waiting for the heaps' records
+      0.31 ms in     15.3, longest   0.07  landing: the rest
+      0.27 ms in      4.3, longest   0.43  lock: host list deferred steps
+
+waits of 50 us or more, per frame: who, what and where, who ended them
+    92.27 ms in     6.0, longest  51.82  13084 "victory-log" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf573e1 < victory-up-7d5d09c0-diag.exe+0xc4cd38 | ended by nobody seen
+    92.20 ms in     0.7, longest 250.07  2860 "victory-stall" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0xf671ca < victory-up-7d5d09c0-diag.exe+0x3a875c | ended by nobody seen
+    91.39 ms in     9.0, longest  15.69  16904 "settings menu keys" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0xf671ca < victory-up-7d5d09c0-diag.exe+0x67d03c | ended by nobody seen
+    91.09 ms in    62.7, longest   9.54  4820 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x2a8bc5c | ended by nobody seen
+    89.81 ms in     5.7, longest  17.52  17112 (victory-image-b99f876b74d4a77f+0x2215ea1) | Sleep at victory-up-7d5d09c0-diag.exe+0x40aae6 < victory-image-b99f876b74d4a77f+0x3da3da9 < victory-image-b99f876b74d4a77f+0x2215eca | ended by nobody seen
+    89.63 ms in    11.0, longest  10.99  2052 (victory-up-7d5d09c0-diag.exe+0xf68be1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0xf671ca < victory-up-7d5d09c0-diag.exe+0x1d18cc | ended by nobody seen
+    89.41 ms in     9.3, longest  10.35  18252 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43adeda < victory-image-b99f876b74d4a77f+0x43add8d | ended by nobody seen
+    83.88 ms in     2.3, longest  85.55  3180 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x25782e2 | ended by 17092 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    82.73 ms in     2.0, longest  85.36  3488 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x25782e2 | ended by 17092 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    81.72 ms in     4.7, longest  85.17  9288 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x25782e2 | ended by 17092 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    81.64 ms in     3.3, longest  78.62  8924 "victory-card-clock" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0x94c198 < victory-up-7d5d09c0-diag.exe+0x670d69 | ended by nobody seen
+    81.12 ms in     1.3, longest  85.26  15292 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x25782e2 | ended by 17092 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    80.92 ms in     0.3, longest 242.75  14868 "victory-compile-memory" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0xf671ca < victory-up-7d5d09c0-diag.exe+0x36e1dc | ended by nobody seen
+    80.29 ms in     1.0, longest  92.59  14316 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221957f < victory-image-b99f876b74d4a77f+0x25933da | ended by 9768 "title-main"
+    79.04 ms in    66.0, longest  21.64  9140 "victory-wide-4" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x67c64b | ended by 14996 "victory-submit"
+    78.82 ms in    66.7, longest  21.66  8604 "victory-wide-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x67c64b | ended by 14996 "victory-submit"
+    78.60 ms in    67.7, longest  21.67  18100 "victory-wide-5" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x67c64b | ended by 14996 "victory-submit"
+    78.58 ms in    65.0, longest  21.65  14576 "victory-wide-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x67c64b | ended by 14996 "victory-submit"
+    78.53 ms in    69.3, longest  21.64  16672 "victory-wide-0" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x67c64b | ended by 14996 "victory-submit"
+    78.34 ms in     1.7, longest  50.47  15092 "victory-keys-file" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0xf671ca < victory-up-7d5d09c0-diag.exe+0x1d0bec | ended by nobody seen
+    78.12 ms in    68.0, longest  21.65  8260 "victory-wide-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x67c64b | ended by 14996 "victory-submit"
+    77.62 ms in     1.7, longest 178.91  1236 "victory-pipelines-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x7ebeed | ended by nobody seen
+    77.62 ms in     1.7, longest 178.91  16844 "victory-pipelines-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x7ebeed | ended by nobody seen
+    77.62 ms in     1.7, longest 178.90  7980 "victory-pipelines-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x7ebeed | ended by nobody seen
+    77.62 ms in     1.7, longest 178.89  15400 "victory-pipelines-0" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x7ebeed | ended by nobody seen
+    74.76 ms in     4.0, longest  65.59  7632 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    74.66 ms in     4.0, longest  65.63  7208 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    73.01 ms in     8.3, longest  41.39  13044 "victory-under-4" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 14996 "victory-submit"
+    68.83 ms in     3.7, longest  31.65  1588 "victory-land-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 13944 "victory-relay"
+    65.14 ms in     8.0, longest  41.38  14980 "victory-under-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 14996 "victory-submit"
+    63.47 ms in    15.3, longest   4.95  10192 "victory-heap-sync" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4ca9f < victory-up-7d5d09c0-diag.exe+0x67bacf | ended by nobody seen
+    63.10 ms in     6.0, longest  65.14  5896 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    62.80 ms in     6.0, longest  64.78  14648 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    62.75 ms in     4.7, longest  64.83  16612 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    62.70 ms in     5.3, longest  64.85  16944 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    62.56 ms in     4.3, longest  64.81  10920 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    62.25 ms in     5.3, longest  64.80  6264 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    61.83 ms in     4.3, longest  64.78  16820 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    61.44 ms in     1.0, longest  65.21  9768 "title-main" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x56a0d < victory-image-b99f876b74d4a77f+0x23cf735 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    58.77 ms in    10.0, longest  17.01  13944 "victory-relay" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0x94bf89 < victory-up-7d5d09c0-diag.exe+0x9482e0 | ended by the card
+    58.74 ms in     0.7, longest  89.13  18304 "victory-views-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 18396 "victory-aside"
+    57.93 ms in     3.3, longest  31.61  7848 "victory-land-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 13944 "victory-relay"
+    57.81 ms in     0.7, longest 100.47  13856 "victory-caption" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0xf671ca < victory-up-7d5d09c0-diag.exe+0x67b28c | ended by nobody seen
+    55.19 ms in     5.7, longest  32.36  15764 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x5271890 < victory-image-b99f876b74d4a77f+0x43ba85 | ended by 13092 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    55.03 ms in     0.7, longest  83.62  18396 "victory-aside" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf573e1 < victory-up-7d5d09c0-diag.exe+0x3d8bf8 | ended by 10952 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    54.92 ms in     7.7, longest  41.39  6036 "victory-under-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 14996 "victory-submit"
+    54.31 ms in     0.7, longest  92.16  3772 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x3a1a200 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 13932 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    51.38 ms in     0.7, longest  85.90  18296 "victory-views-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 18396 "victory-aside"
+    51.34 ms in     0.7, longest  85.85  18300 "victory-views-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 18396 "victory-aside"
+    50.51 ms in     7.7, longest  41.42  12944 "victory-under-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 14996 "victory-submit"
+    49.77 ms in    15.0, longest  18.05  16400 "victory-records-4" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 10192 "victory-heap-sync"
+    49.68 ms in     1.0, longest  50.07  17092 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x2a1bc0 | ended by nobody seen
+    48.95 ms in    19.0, longest  10.94  13924 "victory-records-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 10192 "victory-heap-sync"
+    48.57 ms in    17.3, longest   8.99  7628 "victory-records-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 10192 "victory-heap-sync"
+    45.64 ms in     7.3, longest  26.77  12780 "victory-under-5" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 14996 "victory-submit"
+    45.03 ms in     4.0, longest  26.37  15608 "victory-land-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 13944 "victory-relay"
+    44.56 ms in    23.3, longest   2.77  16016 "victory XMA decoder" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf62618 < victory-up-7d5d09c0-diag.exe+0x1cff8c | ended by nobody seen
+    44.00 ms in    16.7, longest  15.28  17280 "victory-records-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 10192 "victory-heap-sync"
+    43.96 ms in     1.0, longest  66.27  11172 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 7208 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    43.17 ms in    16.0, longest  14.27  13440 "victory-records-5" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 10192 "victory-heap-sync"
+    42.90 ms in     7.0, longest  41.42  12780 "victory-under-5" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 14996 "victory-submit"
+    42.46 ms in     1.0, longest  67.99  15692 "dstorage 1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.46 ms in     1.0, longest  68.04  17288 "dstorage 8" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.44 ms in     1.0, longest  67.94  16804 "dstorage 10" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.43 ms in     1.0, longest  67.89  17440 "dstorage 13" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.41 ms in     1.0, longest  68.04  2960 "dstorage 0" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.41 ms in     1.0, longest  67.96  16976 "dstorage 2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.40 ms in     1.0, longest  68.01  10576 "dstorage 7" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.39 ms in     1.0, longest  67.86  7648 "dstorage 12" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.39 ms in     1.0, longest  67.92  18064 "dstorage 6" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.38 ms in     1.0, longest  67.87  12104 "dstorage 4" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.38 ms in     1.0, longest  67.91  12284 "dstorage 14" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.37 ms in     1.0, longest  67.89  9048 "dstorage 5" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.36 ms in     1.0, longest  67.85  5248 "dstorage 11" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.27 ms in     1.0, longest  67.88  17384 "dstorage 3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    42.10 ms in     1.0, longest  67.98  1924 "dstorage 9" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    41.84 ms in    16.0, longest   4.52  5736 (victory-image-b99f876b74d4a77f+0x2215ea1) | Sleep at victory-up-7d5d09c0-diag.exe+0x40aae6 < victory-image-b99f876b74d4a77f+0x43ae2ad < victory-image-b99f876b74d4a77f+0x1e95177 | ended by nobody seen
+    41.53 ms in     1.0, longest  65.42  6728 "dstorage 15" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    41.15 ms in     3.7, longest  65.13  11556 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    40.67 ms in     2.0, longest  31.62  15608 "victory-land-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 13944 "victory-relay"
+    39.25 ms in    15.7, longest  15.28  13440 "victory-records-5" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 10192 "victory-heap-sync"
+    39.22 ms in    15.3, longest  10.91  17280 "victory-records-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 10192 "victory-heap-sync"
+    38.54 ms in    20.0, longest   9.32  4276 "victory-late-wait" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x944afb | ended by 14996 "victory-submit"
+    38.04 ms in    10.7, longest  12.65  4276 "victory-late-wait" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x944afb | ended by 13944 "victory-relay"
+    37.87 ms in     0.7, longest  85.66  12284 "dstorage 14" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.86 ms in     0.7, longest  85.67  9048 "dstorage 5" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.85 ms in     0.7, longest  85.69  18064 "dstorage 6" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.85 ms in     0.7, longest  85.79  17440 "dstorage 13" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.84 ms in     0.7, longest  85.74  2960 "dstorage 0" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.83 ms in     7.3, longest  26.80  12944 "victory-under-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 14996 "victory-submit"
+    37.74 ms in     0.7, longest  85.57  1924 "dstorage 9" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.73 ms in     0.7, longest  85.53  16976 "dstorage 2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.71 ms in     0.7, longest  85.55  6728 "dstorage 15" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.61 ms in     0.7, longest  85.71  15692 "dstorage 1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.60 ms in     0.7, longest  85.12  12104 "dstorage 4" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.60 ms in     0.7, longest  85.03  10576 "dstorage 7" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.58 ms in     0.7, longest  85.05  7648 "dstorage 12" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.57 ms in     0.7, longest  85.86  17288 "dstorage 8" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.55 ms in     0.7, longest  85.52  5248 "dstorage 11" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    37.41 ms in     0.7, longest  84.52  16804 "dstorage 10" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    35.99 ms in     0.7, longest  85.72  17384 "dstorage 3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x1bf892 | ended by 4820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    34.37 ms in    13.7, longest  14.46  7628 "victory-records-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 10192 "victory-heap-sync"
+    34.10 ms in     0.3, longest 102.31  17468 "victory-ahead" | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-up-7d5d09c0-diag.exe+0xf671ca < victory-up-7d5d09c0-diag.exe+0x84a299 | ended by nobody seen
+    33.57 ms in    13.3, longest  15.08  13924 "victory-records-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 10192 "victory-heap-sync"
+    33.43 ms in     6.7, longest  26.82  6036 "victory-under-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 14996 "victory-submit"
+    33.27 ms in    16.0, longest   5.14  16400 "victory-records-4" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 10192 "victory-heap-sync"
+    33.04 ms in     1.0, longest  40.00  11320 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c421e < victory-image-b99f876b74d4a77f+0x2215eca | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    32.24 ms in     4.0, longest  13.94  15764 (victory-image-b99f876b74d4a77f+0x2215ea1) | Sleep at victory-up-7d5d09c0-diag.exe+0x40aae6 < victory-image-b99f876b74d4a77f+0x25a595c < victory-image-b99f876b74d4a77f+0x25a5764 | ended by nobody seen
+    29.54 ms in     0.3, longest  88.62  3772 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x3a1a200 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 11320 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    29.33 ms in     1.3, longest  27.54  17816 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x56a0d < victory-image-b99f876b74d4a77f+0x4e7f358 | ended by 10952 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    29.29 ms in     2.3, longest  21.02  14996 "victory-submit" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x6853d3 | ended by 17816 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    29.12 ms in     0.3, longest  87.37  18296 "victory-views-3" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 18396 "victory-aside"
+    29.12 ms in     0.3, longest  87.35  18300 "victory-views-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 18396 "victory-aside"
+    28.55 ms in    28.7, longest   5.84  16016 "victory XMA decoder" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf62618 < victory-up-7d5d09c0-diag.exe+0x1cff8c | ended by 13092 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    27.61 ms in     3.3, longest  28.58  7848 "victory-land-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 13944 "victory-relay"
+    27.09 ms in     1.0, longest  29.21  13932 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c421e < victory-image-b99f876b74d4a77f+0x2215eca | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    26.88 ms in     1.7, longest  27.35  13368 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c3d5d < victory-image-b99f876b74d4a77f+0x23cf4f2 | ended by 10952 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    26.15 ms in    13.7, longest  18.55  5736 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43ae2e3 < victory-image-b99f876b74d4a77f+0x1e95177 | ended by 13092 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    25.40 ms in    12.7, longest  64.84  11556 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 6264 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    25.29 ms in     1.0, longest  38.45  13048 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c421e < victory-image-b99f876b74d4a77f+0x2215eca | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    23.78 ms in     5.7, longest  66.11  17316 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 16820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    23.34 ms in    16.3, longest   3.13  5736 (victory-image-b99f876b74d4a77f+0x2215ea1) | Sleep at victory-up-7d5d09c0-diag.exe+0x40aae6 < victory-image-b99f876b74d4a77f+0x1e951bb < victory-image-b99f876b74d4a77f+0x2215eca | ended by nobody seen
+    23.28 ms in     6.0, longest  65.63  9968 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 16820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    23.15 ms in     5.7, longest  17.48  14980 "victory-under-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 14996 "victory-submit"
+    22.74 ms in     0.3, longest  68.23  18304 "victory-views-1" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fecc | ended by 18396 "victory-aside"
+    22.69 ms in     1.0, longest  34.40  4724 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c421e < victory-image-b99f876b74d4a77f+0x2215eca | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    22.48 ms in     2.0, longest  64.99  17316 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 6264 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    22.03 ms in     0.3, longest  66.08  18396 "victory-aside" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf573e1 < victory-up-7d5d09c0-diag.exe+0x3d8bf8 | ended by 13048 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    22.00 ms in     2.7, longest  64.97  9968 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 6264 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    20.74 ms in     1.0, longest  38.44  10952 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c421e < victory-image-b99f876b74d4a77f+0x2215eca | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    18.89 ms in     1.0, longest  26.98  17816 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x56a0d < victory-image-b99f876b74d4a77f+0x4e7f358 | ended by 13048 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    18.79 ms in     2.7, longest  54.48  9968 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 14648 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    18.61 ms in     2.3, longest  54.47  11172 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9968 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    18.60 ms in     1.7, longest  54.48  17316 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 14648 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    17.86 ms in     1.7, longest  23.81  13368 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c3d5d < victory-image-b99f876b74d4a77f+0x23cf4f2 | ended by 13048 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    16.70 ms in     1.7, longest  25.56  1588 "victory-land-2" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 13944 "victory-relay"
+    15.64 ms in     0.7, longest  36.05  17092 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x2a1bc0 | ended by 10920 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    15.32 ms in     5.3, longest  10.99  13044 "victory-under-4" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4cb33 < victory-up-7d5d09c0-diag.exe+0x78fef7 | ended by 14996 "victory-submit"
+    15.17 ms in     1.7, longest  22.03  13368 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c3d5d < victory-image-b99f876b74d4a77f+0x23cf4f2 | ended by 11320 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    15.13 ms in     1.0, longest  22.27  17816 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x56a0d < victory-image-b99f876b74d4a77f+0x4e7f358 | ended by 11320 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    12.89 ms in     3.0, longest  14.26  9968 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    12.75 ms in    10.3, longest   3.86  10192 "victory-heap-sync" | WaitOnAddress at victory-up-7d5d09c0-diag.exe+0x409d22 < victory-up-7d5d09c0-diag.exe+0xf4ca9f < victory-up-7d5d09c0-diag.exe+0x67bacf | ended by 17816 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    12.56 ms in     2.3, longest  14.84  17316 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    12.51 ms in     2.0, longest  14.88  11172 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 9768 "title-main"
+    11.79 ms in    10.7, longest  17.59  17816 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x56a0d < victory-image-b99f876b74d4a77f+0x4e7f358 | ended by 13368 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    11.08 ms in     6.7, longest   3.47  13092 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 5736 (victory-image-b99f876b74d4a77f+0x2215ea1)
+    10.54 ms in     0.7, longest  28.88  13368 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x43c3d5d < victory-image-b99f876b74d4a77f+0x23cf4f2 | ended by 4724 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     9.69 ms in     0.3, longest  29.08  17816 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x56a0d < victory-image-b99f876b74d4a77f+0x4e7f358 | ended by 4724 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     8.97 ms in     0.3, longest  26.90  17092 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x22511f < victory-image-b99f876b74d4a77f+0x2a1bc0 | ended by 16612 (victory-image-b99f876b74d4a77f+0x2215ea1)
+     7.27 ms in    18.3, longest   5.28  11556 (victory-image-b99f876b74d4a77f+0x2215ea1) | WaitForSingleObject at victory-up-7d5d09c0-diag.exe+0x40a17b < victory-image-b99f876b74d4a77f+0x221c3c2 < victory-image-b99f876b74d4a77f+0x2215eca | ended by 16820 (victory-image-b99f876b74d4a77f+0x2215ea1)
+
+list calls of 50 us or more, per frame
+    15.04 ms in   104.3  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x4e33f98 < victory-image-b99f876b74d4a77f+0x325c075
+    10.39 ms in    82.0  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x555e97c < victory-image-b99f876b74d4a77f+0x6b7db
+     7.87 ms in    53.7  victory-up-7d5d09c0-diag.exe+0x581782 < victory-up-7d5d09c0-diag.exe+0xa969ce < victory-image-b99f876b74d4a77f+0x325b658
+     5.60 ms in    25.0  victory-up-7d5d09c0-diag.exe+0x5822a3 < victory-up-7d5d09c0-diag.exe+0xa96f56 < victory-image-b99f876b74d4a77f+0xbff06
+     4.46 ms in    14.7  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x248d690 < victory-image-b99f876b74d4a77f+0x13f25c
+     4.04 ms in    14.0  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x2951ba
+     2.67 ms in     8.0  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x248cd0f < victory-image-b99f876b74d4a77f+0x325cc58
+     2.34 ms in     2.0  victory-up-7d5d09c0-diag.exe+0x5811ef < victory-up-7d5d09c0-diag.exe+0xa9683e < victory-image-b99f876b74d4a77f+0x2748db
+     2.32 ms in    28.3  victory-up-7d5d09c0-diag.exe+0x5ebd29 < victory-image-b99f876b74d4a77f+0x2474cd4 < victory-image-b99f876b74d4a77f+0x2474c42
+     1.86 ms in     4.3  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x4e3d1af
+     1.62 ms in     0.3  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x532189f
+     1.44 ms in    18.7  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x248d4ef < victory-image-b99f876b74d4a77f+0x116d7c
+     1.28 ms in     1.0  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x35896e0
+     1.22 ms in     6.0  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x248cbc1 < victory-image-b99f876b74d4a77f+0x35950f6
+     1.20 ms in    10.0  victory-up-7d5d09c0-diag.exe+0x5811ef < victory-up-7d5d09c0-diag.exe+0xa9683e < victory-image-b99f876b74d4a77f+0x248cf90
+     1.08 ms in     5.7  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x248d19f < victory-image-b99f876b74d4a77f+0x359dcde
+     1.07 ms in    10.3  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x56bba
+     0.94 ms in     1.0  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x11a9bd4
+     0.89 ms in     1.0  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x14ba65a
+     0.86 ms in     1.0  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x337bf95
+     0.85 ms in     9.0  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x248cbc1 < victory-image-b99f876b74d4a77f+0xb1f9da
+     0.71 ms in     3.0  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x35903c9
+     0.71 ms in     1.0  victory-up-7d5d09c0-diag.exe+0x582831 < victory-up-7d5d09c0-diag.exe+0xa973c6 < victory-image-b99f876b74d4a77f+0x11a822e
+     0.68 ms in     2.0  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x248cbc1 < victory-image-b99f876b74d4a77f+0x4d78e5
+     0.65 ms in     3.7  victory-up-7d5d09c0-diag.exe+0x5e4b35 < victory-image-b99f876b74d4a77f+0x9444c < victory-image-b99f876b74d4a77f+0x48774a

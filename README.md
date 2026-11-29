@@ -25,8 +25,56 @@ Mediana da sessão inteira (inclui menus e carregamento). Os testes L2–L5 tinh
 | L9c | + sem nenhuma estimativa ambient | 11 | 10 | — | ghost e véu iguais, casa preta |
 | L10 | perfil recomendado + timeline | 13 | 10 | ~3.4 GB | captura do gargalo de CPU |
 | L11 | port pro upstream v2026.11.29.04 | 5 | 2 | ~6.6 GB | interior resolvido; RAM presa dobrou |
+| L11b | + `VICTORY_CARD_CPU_HEAP=1` | 9–10 | — | ~3.4 GB | commit do sistema estourou: 183 pipelines sem memória |
+| L12 | exe com spans do Codex + **arquivo de paginação 32–40 GB** | 10–13 | — | ~4.3 GB | falhas de pipeline 244 → 4 |
+| L12b | igual ao L12, capturas no gameplay | campo 15, cidade 8 | campo 4, cidade 1 | ~3.2–5.4 GB | campo limitado pela GPU, cidade pela memória |
+| L13 | + DLSS Performance (540p) | 8 | — | ~4.7 GB | pior que Balanced: rejeitado |
 
 Detalhes por teste em [`testes/`](testes/).
+
+## Memória virtual (swap): obrigatória em 16 GiB
+
+**Leia antes de rodar.** O jogo usa muito mais memória do que 16 GiB de RAM:
+
+- A memória privada do processo chega a **24–29 GB** (campo 24, cidade 29).
+- Somando o Windows e os outros programas, o sistema pede **~40 GB** de memória reservada (o "commit").
+
+O que não cabe na RAM fica no **arquivo de paginação** (`pagefile.sys`), que é o swap do Windows: um arquivo no disco usado como extensão da RAM.
+
+### Configuração usada
+
+| Disco | Inicial | Máximo |
+|---|---|---|
+| C: (sistema) | 4 096 MB | 10 240 MB |
+| E: (SSD do jogo) | 32 768 MB | 40 960 MB |
+
+Gerenciamento automático **desligado**. Com isso o limite de commit fica em ~53 GB.
+
+### Como configurar
+
+1. Win + R → `SystemPropertiesAdvanced` → **Desempenho: Configurações** → aba **Avançado** → **Memória virtual: Alterar**.
+2. Desmarque "Gerenciar automaticamente o tamanho do arquivo de paginação de todas as unidades".
+3. Escolha o **SSD** → **Tamanho personalizado** → inicial 32768, máximo 40960 → **Definir**.
+4. No C:, deixe um arquivo pequeno (4096–10240) ou o que já estiver lá.
+5. OK e **reinicie o PC**. Sem reiniciar o tamanho novo não vale.
+
+Para conferir no PowerShell:
+
+```powershell
+Get-CimInstance Win32_PageFileUsage | ft Name,AllocatedBaseSize,CurrentUsage
+```
+
+### Por que importa
+
+- **Sem swap suficiente** (L11b, arquivo de 16 GB): o commit bate no limite. O D3D12 não consegue criar pipelines (`0x8007000e`, E_OUTOFMEMORY), ~1 500 draws somem por quadro, e o jogo pode fechar.
+- **Com 32–40 GB** (L12): as falhas caíram de 244 para 4 e o pico de commit ficou em 38.8 de 53 GB.
+
+### Cuidados
+
+- **Use SSD, nunca HD.** Quando a RAM enche, o Windows lê do arquivo de paginação o tempo todo (até 10 000–120 000 páginas/s na cidade). Num HD isso trava o jogo.
+- **Swap não é RAM.** Ele evita o crash, mas não dá fps. Quando o jogo pagina muito (cidade), o fps cai para 1–8 e aparecem travadas. Mais RAM física (32 GB) é o que resolveria de verdade.
+- **Feche programas antes de jogar** (navegador, Discord etc.). Cada GB livre é um GB a menos de paginação.
+- O SSD recebe mais escrita com swap pesado. Num SSD moderno isso é aceitável para jogar, mas é um desgaste a mais.
 
 ## Configuração recomendada hoje
 
@@ -39,11 +87,17 @@ Detalhes por teste em [`testes/`](testes/).
 
 ## O que se sabe
 
-1. **RAM:** resolvida o bastante. O SSD acabou com a latência de I/O, e as janelas na VRAM reduziram a RAM presa.
-2. **FPS (~12):** o gargalo é a CPU na gravação das command lists (ver [`analises/gargalo-cpu-L10.md`](analises/gargalo-cpu-L10.md)). A GPU fica ociosa.
-3. **Ghost e véu branco em interiores:** não vêm das estimativas ambient (L9c). A suspeita é o volumétrico do título com 4 compute shaders wave64 que não traduziam na base antiga.
+1. **RAM:** só roda com swap grande (seção acima). No campo é estável. Na cidade a RAM e a VRAM lotam e o Windows pagina, e aí o fps cai para 1–8.
+2. **FPS (base upstream, L12b):** ~15 no campo, ~8 na cidade.
+   - Campo: o limite é a GPU. A placa fica ocupada 53 de cada 55 ms, e o trabalho das filas de compute do título roda em série (17–77 ms por quadro que poderiam ir em paralelo).
+   - Cidade: o limite é a memória (paginação).
+   - Em alguns quadros o limite é a CPU: `record: descriptor tables` 15–32 ms. É o próximo alvo de otimização (L14).
+   - Na base antiga (L10), o gargalo era a CPU na gravação das command lists (ver [`analises/gargalo-cpu-L10.md`](analises/gargalo-cpu-L10.md)).
+   - Baixar a resolução (DLSS Performance, L13) não ajudou.
+3. **Ghost e véu branco em interiores:** resolvidos no upstream (L11). O wave64 folding traduz o volumétrico `CS_TransmissionVolumetrics_VolumePortalsOnly`.
 4. **Tatuagem e rosto colorido, textura piscando:** texturas que o título reescreve na memória sem avisar ("changed after its upload with nothing to tell of it").
-5. **A base estava atrasada:** o upstream (`trustno1-coder/VIctory-NVIDIA`) ganhou mais de 2 000 commits desde 28/11, vários sobre esses mesmos problemas. O trabalho segue no branch `local/ram16-up` (port para o upstream).
+5. **Defeitos visuais ainda abertos (L12b):** árvores com textura branca, rosto de NPC branco/cinza, texturas carregando tarde, animais e mapa piscando. Pioram com a memória cheia.
+6. **A base estava atrasada:** o upstream (`trustno1-coder/VIctory-NVIDIA`) ganhou mais de 2 000 commits desde 28/11, vários sobre esses mesmos problemas. O trabalho segue no branch `local/ram16-up` (port para o upstream).
 
 ## Estrutura
 
