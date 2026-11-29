@@ -24,6 +24,7 @@ Mediana da sessão inteira (inclui menus e carregamento). Os testes L2–L5 tinh
 | L9b | + sem REFLECTION ESTIMATE | 12 | 10 | — | ghost e véu iguais |
 | L9c | + sem nenhuma estimativa ambient | 11 | 10 | — | ghost e véu iguais, casa preta |
 | L10 | perfil recomendado + timeline | 13 | 10 | ~3.4 GB | captura do gargalo de CPU |
+| L11 | port pro upstream v2026.11.29.04 | 5 | 2 | ~6.6 GB | interior resolvido; RAM presa dobrou |
 
 Detalhes por teste em [`testes/`](testes/).
 
