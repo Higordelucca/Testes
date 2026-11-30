@@ -2,6 +2,10 @@
 
 Diário de testes e ajustes para rodar o VIctory-NVIDIA (camada de compatibilidade Xbox Series → PC, Rust/D3D12) num PC modesto, com foco em RAM, fps e defeitos de textura.
 
+## Código
+
+O código usado nos testes (base upstream `trustno1-coder/VIctory-NVIDIA` v2026.11.29.04 + diagnósticos) está em [`Higordelucca/VIctory-NVIDIA`](https://github.com/Higordelucca/VIctory-NVIDIA), branch `main` (= `local/ram16-up`, commit `7d5d09c0`). Build: `cargo build --release --locked -p victory` (diagnósticos: `--profile diag --features diagnostics`). Nenhum arquivo do jogo está incluso: é preciso o próprio dump.
+
 ## Hardware
 
 | Peça | Valor |
