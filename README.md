@@ -33,6 +33,8 @@ Mediana da sessão inteira (inclui menus e carregamento). Os testes L2–L5 tinh
 | L12 | exe com spans do Codex + **arquivo de paginação 32–40 GB** | 10–13 | — | ~4.3 GB | falhas de pipeline 244 → 4 |
 | L12b | igual ao L12, capturas no gameplay | campo 15, cidade 8 | campo 4, cidade 1 | ~3.2–5.4 GB | campo limitado pela GPU, cidade pela memória |
 | L13 | + DLSS Performance (540p) | 8 | — | ~4.7 GB | pior que Balanced: rejeitado |
+| L14 | medição das tabelas (`CALL_STATS`) | 10 | — | ~4.3 GB | `tables.new` = 128 ms/quadro somados |
+| L16a/b | ponto fixo: padrão × tabelas compartilhadas | 13.6 × 14.3 | — | — | compartilhadas 20–50% mais caras por chamada: rejeitado ([detalhes](testes/L14-L16-tabelas.md)) |
 
 Detalhes por teste em [`testes/`](testes/).
 
