@@ -34,13 +34,12 @@ Defeitos que continuam: árvores brancas, rostos de NPC cinza, texturas atrasada
    cd VIctory-NVIDIA
    cargo build --release --locked -p victory
    ```
-   Precisa do Rust (a versão é fixada pelo `rust-toolchain.toml`) e do MSVC Build Tools com Windows SDK. O executável sai em `targeteleaseictory.exe`.
+   Precisa do Rust (a versão é fixada pelo `rust-toolchain.toml`) e do MSVC Build Tools com Windows SDK. O executável sai em `target\release\victory.exe`.
 3. **Monte a pasta do jogo.** Ao lado do `game_scarlett_master.exe` do seu dump:
    - copie o `victory.exe`;
    - crie a pasta `VIctory-NVIDIA-data`;
-   - copie [`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt) para `VIctory-NVIDIA-dataictory-settings.txt`;
-   - para DLSS: os binários do NVIDIA Streamline em `VIctory-NVIDIA-data
-vidia-sdk\Streamlineind`.
+   - copie [`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt) para `VIctory-NVIDIA-data\victory-settings.txt`;
+   - para DLSS: os binários do NVIDIA Streamline em `VIctory-NVIDIA-data\nvidia-sdk\Streamline\bin\x64`.
 4. **Rode** com [`scripts/Jogar-VIctory-16gb.cmd`](scripts/Jogar-VIctory-16gb.cmd), colocado na mesma pasta.
    - A primeira vez demora (até ~12 min) enquanto os shaders são preparados. Da segunda em diante, ~1 min até o mundo.
 5. **Antes de jogar:** feche navegador, Discord etc. Cada GB livre é menos paginação.

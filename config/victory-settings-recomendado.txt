@@ -1,4 +1,4 @@
-# Copie este arquivo inteiro para VIctory-NVIDIA-dataictory-settings.txt.
+# Copie este arquivo inteiro para VIctory-NVIDIA-data\victory-settings.txt.
 # RTX 2060 12 GB, perfil Series S. FG off desde 2026-11-29 (L8: sem FG as texturas tem VRAM).
 VICTORY_MENU_CONSOLE=series-s
 VICTORY_MENU_DLSS=balanced
