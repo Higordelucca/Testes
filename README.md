@@ -2,6 +2,51 @@
 
 Diário de testes e ajustes para rodar o VIctory-NVIDIA (camada de compatibilidade Xbox Series → PC, Rust/D3D12) num PC modesto, com foco em RAM, fps e defeitos de textura.
 
+## ⭐ Melhor versão até agora: ~15 fps no campo, sem frame gen (L12b)
+
+Esta é a configuração que recomendamos. Nada do que veio depois (L13–L16) foi melhor.
+
+| | |
+|---|---|
+| Código | [`Higordelucca/VIctory-NVIDIA`](https://github.com/Higordelucca/VIctory-NVIDIA), branch `main` (commit `b878c6fc`) |
+| Configuração | [`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt), inteiro, **incluindo** o bloco final `VICTORY_NEW_BATCH=1`, `VICTORY_MEMORY_NO_WAIT=1`, `VICTORY_CARD_CPU_HEAP=1` |
+| Frame gen | **Desligado** (`VICTORY_MENU_FRAMEGEN=0`) |
+| Upscaler | DLSS **Balanced**, preset K (Performance foi pior, L13) |
+| Perfil | Series S |
+| Memória virtual | arquivo de paginação de **32–40 GB no SSD** (obrigatório, ver abaixo) |
+
+Resultado no PC de teste (RTX 2060 12 GB, 16 GiB de RAM):
+
+- **Campo / praia:** ~15 fps, estável.
+- **Estrada:** ~11 fps.
+- **Cidade:** ~8 fps, com travadas, porque a RAM e a VRAM lotam.
+
+Defeitos que continuam: árvores brancas, rostos de NPC cinza, texturas atrasadas, animais e mapa piscando.
+
+## Como usar
+
+**Requisitos:** Windows 10/11 x64, CPU com AVX2, GPU D3D12 com shader model 6.6 e mesh shaders, **seu próprio dump do jogo** (nenhum arquivo do jogo vem aqui), SSD.
+
+1. **Memória virtual.** Configure o arquivo de paginação como explicado em [Memória virtual](#memória-virtual-swap-obrigatória-em-16-gib) e **reinicie**. Sem isso o jogo fica sem memória e fecha.
+2. **Compile o código:**
+   ```powershell
+   git clone https://github.com/Higordelucca/VIctory-NVIDIA
+   cd VIctory-NVIDIA
+   cargo build --release --locked -p victory
+   ```
+   Precisa do Rust (a versão é fixada pelo `rust-toolchain.toml`) e do MSVC Build Tools com Windows SDK. O executável sai em `targeteleaseictory.exe`.
+3. **Monte a pasta do jogo.** Ao lado do `game_scarlett_master.exe` do seu dump:
+   - copie o `victory.exe`;
+   - crie a pasta `VIctory-NVIDIA-data`;
+   - copie [`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt) para `VIctory-NVIDIA-dataictory-settings.txt`;
+   - para DLSS: os binários do NVIDIA Streamline em `VIctory-NVIDIA-data
+vidia-sdk\Streamlineind`.
+4. **Rode** com [`scripts/Jogar-VIctory-16gb.cmd`](scripts/Jogar-VIctory-16gb.cmd), colocado na mesma pasta.
+   - A primeira vez demora (até ~12 min) enquanto os shaders são preparados. Da segunda em diante, ~1 min até o mundo.
+5. **Antes de jogar:** feche navegador, Discord etc. Cada GB livre é menos paginação.
+
+> Os números acima foram medidos com o build de diagnóstico (`--profile diag --features diagnostics`). O build `--release` é o mesmo código sem a instrumentação, e deve ficar igual ou um pouco mais rápido.
+
 ## Código
 
 O código usado nos testes (base upstream `trustno1-coder/VIctory-NVIDIA` v2026.11.29.04 + diagnósticos) está em [`Higordelucca/VIctory-NVIDIA`](https://github.com/Higordelucca/VIctory-NVIDIA), branch `main`, commit `b878c6fc`. Nos testes o exe aparece como `victory-up-7d5d09c0`: é o mesmo código, antes de os autores dos commits serem trocados para o e-mail noreply. Build: `cargo build --release --locked -p victory` (diagnósticos: `--profile diag --features diagnostics`). Nenhum arquivo do jogo está incluso: é preciso o próprio dump.

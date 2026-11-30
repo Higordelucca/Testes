@@ -1,3 +1,4 @@
+# Copie este arquivo inteiro para VIctory-NVIDIA-dataictory-settings.txt.
 # RTX 2060 12 GB, perfil Series S. FG off desde 2026-11-29 (L8: sem FG as texturas tem VRAM).
 VICTORY_MENU_CONSOLE=series-s
 VICTORY_MENU_DLSS=balanced
@@ -53,8 +54,9 @@ VICTORY_JOIN_PARTS=8
 # Janelas do titulo na VRAM (ate 2048 MB): menos RAM presa (L8: ~3.6 GB).
 VICTORY_CARD_WINDOWS_MB=2048
 
-# Base upstream (branch local/ram16-up, exe victory-up-7d5d09c0), L11b/L12b:
-# melhor resultado até agora (~15 fps no campo). Exige arquivo de paginação de 32-40 GB (ver README).
+# MELHOR VERSAO ATE AGORA (L12b): ~15 fps no campo sem frame gen.
+# Codigo: github.com/Higordelucca/VIctory-NVIDIA (main). Exige arquivo de paginacao de 32-40 GB (ver README).
+# Nao remova estas tres linhas.
 VICTORY_NEW_BATCH=1
 VICTORY_MEMORY_NO_WAIT=1
 VICTORY_CARD_CPU_HEAP=1
