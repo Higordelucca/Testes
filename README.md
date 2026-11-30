@@ -4,7 +4,7 @@ Diário de testes e ajustes para rodar o VIctory-NVIDIA (camada de compatibilida
 
 ## ⭐ Melhor versão até agora: ~15 fps no campo, sem frame gen (L12b)
 
-Esta é a configuração que recomendamos. Nada do que veio depois (L13–L16) foi melhor.
+Esta é a configuração que recomendamos. Nada do que veio depois (L13–L17, incluindo frame gen) foi melhor.
 
 | | |
 |---|---|
@@ -79,6 +79,7 @@ Mediana da sessão inteira (inclui menus e carregamento). Os testes L2–L5 tinh
 | L13 | + DLSS Performance (540p) | 8 | — | ~4.7 GB | pior que Balanced: rejeitado |
 | L14 | medição das tabelas (`CALL_STATS`) | 10 | — | ~4.3 GB | `tables.new` = 128 ms/quadro somados |
 | L16a/b | ponto fixo: padrão × tabelas compartilhadas | 13.6 × 14.3 | — | — | compartilhadas 20–50% mais caras por chamada: rejeitado ([detalhes](testes/L14-L16-tabelas.md)) |
+| L17 | ponto fixo + frame gen 2x FSR3 | base 10, apresentado 20 | base 8 | ~4.2 GB | ~11.6 GB; piscadas pretas, vidro pixelado, travadas iguais: rejeitado ([detalhes](testes/L17-pontofixo-fg2-20261129-214513.md)) |
 
 Detalhes por teste em [`testes/`](testes/).
 
@@ -144,6 +145,7 @@ Get-CimInstance Win32_PageFileUsage | ft Name,AllocatedBaseSize,CurrentUsage
    - Em alguns quadros o limite é a CPU: `record: descriptor tables` 15–32 ms. É o próximo alvo de otimização (L14).
    - Na base antiga (L10), o gargalo era a CPU na gravação das command lists (ver [`analises/gargalo-cpu-L10.md`](analises/gargalo-cpu-L10.md)).
    - Baixar a resolução (DLSS Performance, L13) não ajudou.
+   - Frame gen 2x FSR3 (L17) só dobra o número no contador: o jogo de verdade cai para ~10 fps, continua travando e as texturas piscam por falta de VRAM.
 3. **Ghost e véu branco em interiores:** resolvidos no upstream (L11). O wave64 folding traduz o volumétrico `CS_TransmissionVolumetrics_VolumePortalsOnly`.
 4. **Tatuagem e rosto colorido, textura piscando:** texturas que o título reescreve na memória sem avisar ("changed after its upload with nothing to tell of it").
 5. **Defeitos visuais ainda abertos (L12b):** árvores com textura branca, rosto de NPC branco/cinza, texturas carregando tarde, animais e mapa piscando. Pioram com a memória cheia.
