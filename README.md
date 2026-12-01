@@ -81,6 +81,15 @@ Mediana da sessão inteira (inclui menus e carregamento). Os testes L2–L5 tinh
 | L16a/b | ponto fixo: padrão × tabelas compartilhadas | 13.6 × 14.3 | — | — | compartilhadas 20–50% mais caras por chamada: rejeitado ([detalhes](testes/L14-L16-tabelas.md)) |
 | L17 | ponto fixo + frame gen 2x FSR3 | base 10, apresentado 20 | base 8 | ~4.2 GB | ~11.6 GB; piscadas pretas, vidro pixelado, travadas iguais: rejeitado ([detalhes](testes/L17-pontofixo-fg2-20261129-214513.md)) |
 
+### 2026-12-01: foxhound e custo por draw
+
+| Teste | O que mudou | fps mediano | µs por draw | Privada | Resultado |
+|---|---|---|---|---|---|
+| FX1b/FX2a/FX2b | [foxhound v0.8.2](https://github.com/readmet3xt-lab/foxhound) (outro fork) | ponto fixo 16.8, rota 11.4, cidade 8.5 | ~15.3 | 21–26 GB | empata na rota e na cidade; mínimos melhores (5.7 × 1); água preta e piscadas ([detalhes](testes/FX-foxhound-v082-20261201.md)) |
+| N1 | nosso release `up-7d5d09c0` + flags do L12b, ponto fixo | 10 (6.5k draws) | **15.2** | 23.1 GB | base justa: release, sem contadores |
+| N2 | N1 + flags do launcher do foxhound | 11 (5.9k draws) | 15.4 | 22.3 GB | sem ganho: rejeitado ([detalhes](testes/N1-N2-flags-foxhound-20261201.md)) |
+| H1 | `VICTORY_HOST_FLOAT` portado do foxhound | — | — | — | em andamento ([detalhes](testes/H1-hostfloat-20261201.md)) |
+
 Detalhes por teste em [`testes/`](testes/).
 
 ## Memória virtual (swap): obrigatória em 16 GiB
@@ -149,7 +158,12 @@ Get-CimInstance Win32_PageFileUsage | ft Name,AllocatedBaseSize,CurrentUsage
 3. **Ghost e véu branco em interiores:** resolvidos no upstream (L11). O wave64 folding traduz o volumétrico `CS_TransmissionVolumetrics_VolumePortalsOnly`.
 4. **Tatuagem e rosto colorido, textura piscando:** texturas que o título reescreve na memória sem avisar ("changed after its upload with nothing to tell of it").
 5. **Defeitos visuais ainda abertos (L12b):** árvores com textura branca, rosto de NPC branco/cinza, texturas carregando tarde, animais e mapa piscando. Pioram com a memória cheia.
-6. **A base estava atrasada:** o upstream (`trustno1-coder/VIctory-NVIDIA`) ganhou mais de 2 000 commits desde 28/11, vários sobre esses mesmos problemas. O trabalho segue no branch `local/ram16-up` (port para o upstream).
+6. **Medir fps sozinho engana (2026-12-01).** No mesmo save, o tráfego muda a cena de 2k a 7k draws por quadro. Compare **µs por draw** (ms por quadro ÷ draws). Use sempre o build release como base: o diag com `CALL_STATS` custa ~2.5 µs a mais por draw (L16a 17.7 × N1 15.2).
+7. **foxhound × nosso:** o custo por draw é o mesmo (~15 µs), e as flags do launcher dele não mudam nada no nosso exe.
+   - Os ~2 GB a menos de memória privada no foxhound são contabilidade. O nosso `CARD_CPU_HEAP` guarda ~3 GB de espelhos como memória privada; o foxhound guarda o mesmo como memória compartilhada com a GPU.
+   - O que vale trazer de lá: `VICTORY_HOST_FLOAT` (código, H1) e a atualização de texturas mais barata (`TEXTURE_NO_WAIT`, área do Codex, suspeita das piscadas).
+8. **Shaders antes de jogar:** cada exe novo compila todos os shaders na primeira vez (10–15 min de tela preta dentro do jogo). Rode `victory.exe preload "<jogo>"` antes. O launcher local (Pit-Stop) agora faz isso sozinho quando a build é nova.
+9. **A base estava atrasada:** o upstream (`trustno1-coder/VIctory-NVIDIA`) ganhou mais de 2 000 commits desde 28/11, vários sobre esses mesmos problemas. O trabalho segue no branch `local/ram16-up` (port para o upstream).
 
 ## Estrutura
 
@@ -158,6 +172,9 @@ Get-CimInstance Win32_PageFileUsage | ft Name,AllocatedBaseSize,CurrentUsage
 - `config/`: perfil recomendado.
 - `scripts/`:
   - `Testar-RAM.ps1`: harness de teste com perfil isolado, monitor e resumo;
+  - `Monitorar-Processo.ps1`: só o monitor (RAM, VRAM, paginação, fps do título), para jogos abertos por outro launcher;
+  - `Compilar-Worktree.ps1`: build release/diag de qualquer worktree com o toolchain local;
+  - `Analisar-FX.py`, `draws_janela.py`, `mem_linhas.py`: fps e draws por quadro a partir dos logs, e tipos de linha de memória do log;
   - `build-*.sh`: build com o toolchain local;
   - `sym.ps1`: simbolização via dbghelp;
   - `tl_self.py`: análise da timeline.
