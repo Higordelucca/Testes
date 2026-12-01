@@ -88,7 +88,7 @@ Mediana da sessão inteira (inclui menus e carregamento). Os testes L2–L5 tinh
 | FX1b/FX2a/FX2b | [foxhound v0.8.2](https://github.com/readmet3xt-lab/foxhound) (outro fork) | ponto fixo 16.8, rota 11.4, cidade 8.5 | ~15.3 | 21–26 GB | empata na rota e na cidade; mínimos melhores (5.7 × 1); água preta e piscadas ([detalhes](testes/FX-foxhound-v082-20261201.md)) |
 | N1 | nosso release `up-7d5d09c0` + flags do L12b, ponto fixo | 10 (6.5k draws) | **15.2** | 23.1 GB | base justa: release, sem contadores |
 | N2 | N1 + flags do launcher do foxhound | 11 (5.9k draws) | 15.4 | 22.3 GB | sem ganho: rejeitado ([detalhes](testes/N1-N2-flags-foxhound-20261201.md)) |
-| H1 | `VICTORY_HOST_FLOAT` portado do foxhound | — | — | — | em andamento ([detalhes](testes/H1-hostfloat-20261201.md)) |
+| H1 | `VICTORY_HOST_FLOAT` portado do foxhound | 14 (2.1k draws) | 33.5 | 22.2 GB | inconclusivo: cena leve, quadro limitado por CPU/paginação; medir por replay. Travou ~5 min na entrada por falta de RAM ao criar pipelines ([detalhes](testes/H1-hostfloat-20261201.md)) |
 
 Detalhes por teste em [`testes/`](testes/).
 
