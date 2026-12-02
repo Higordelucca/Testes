@@ -1,4 +1,4 @@
-# VIctory-NVIDIA em 16 GiB de RAM
+Testes 16gb
 
 Diário de testes e ajustes para rodar o VIctory-NVIDIA (camada de compatibilidade Xbox Series → PC, Rust/D3D12) num PC modesto, com foco em RAM, fps e defeitos de textura.
 
