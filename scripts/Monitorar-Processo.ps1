@@ -1,5 +1,5 @@
 # Amostra RAM/VRAM/paginação de processos victory*.exe até o jogo fechar.
-# Usado para builds com launcher próprio (ex.: foxhound), onde Testar-RAM.ps1 não lança o jogo.
+# Usado para builds com launcher próprio onde Testar-RAM.ps1 não lança o jogo.
 param(
     [Parameter(Mandatory = $true)][string]$Saida,
     [int]$IntervaloSegundos = 3,
