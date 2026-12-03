@@ -35,7 +35,7 @@ Defeitos que sobraram:
 - GPU D3D12 com shader model 6.6 e mesh shaders.
 - **Seu próprio dump do jogo.** Nenhum arquivo do jogo vem aqui.
 
-1. **Memória virtual.** Configure o arquivo de paginação como em [Memória virtual](#memória-virtual-swap-obrigatória-em-16-gib) e **reinicie**.
+1. **Memória virtual (caso tenha 16gb ram).** Configure o arquivo de paginação como em [Memória virtual](#memória-virtual-swap-obrigatória-em-16-gib) e **reinicie**.
 2. **Compile o Darner** (GPL-3). O repositório original `codefloe.com/TrustNo1/Darner` está fora do ar desde 2026-12-03 (404). Use uma cópia do fonte na tag `v2026.12.02.02` (commit `fa84f7e6168c9ec0b8e5245738456d5ddefcd138`):
    ```powershell
    cargo build --release --locked -p darner
