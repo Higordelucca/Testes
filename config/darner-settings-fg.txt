@@ -1,0 +1,28 @@
+# FG2 (FSR 3 frame gen 2X) - Darner v2026.12.02.02 - VIctory-NVIDIA-data\darner-settings.txt
+# PC de teste: Ryzen 7 5700X, 16 GB DDR4-2666, RTX 2060 12 GB, pagefile 32-40 GB no SSD.
+# Valor vazio = desligado (a variavel e removida). O Pit-Stop regrava as linhas DARNER_MENU_* ao clicar em Jogar.
+DARNER_MENU_CONSOLE=series-s
+DARNER_MENU_DLSS=performance
+DARNER_MENU_S_RES=540
+DARNER_MENU_FRAMEGEN=2
+DARNER_MENU_FG_TYPE=fsr
+DARNER_MFG_UNLOCKER=
+DARNER_MENU_RES=1440
+DARNER_MENU_FPS=15
+DARNER_FPS_LINE=1
+DARNER_PANEL=0
+DARNER_FULLSCREEN=
+DARNER_MOUSE_CAPTURE=1
+DARNER_MNK=1
+DARNER_IME_ENGLISH=
+DARNER_AMBIENT=0.8
+DARNER_AMBIENT_SPECULAR=1
+DARNER_AMBIENT_AIR=1.5
+DARNER_WATER_LIGHT=
+DARNER_DLSS_PRESET=k
+DARNER_MENU_RT=off
+DARNER_MENU_SETTINGS_VERSION=2
+# Textura "high": libera ~1.4 GB da placa (D4).
+DARNER_TEXTURE_QUALITY=high
+# Com FG ligado o Darner tira 2.3 GB do alvo das texturas alem da linha de 80%: zero volta o alvo a ~9 GB (FG1 -> FG2).
+DARNER_TEX_PARK_LESS_MB=0

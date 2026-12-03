@@ -1,63 +1,111 @@
 Testes 16gb
 
-Diário de testes e ajustes para rodar o VIctory-NVIDIA (camada de compatibilidade Xbox Series → PC, Rust/D3D12) num PC modesto, com foco em RAM, fps e defeitos de textura.
+Diário de testes e ajustes para rodar o VIctory-NVIDIA, hoje chamado **Darner** (camada de compatibilidade Xbox Series → PC, Rust/D3D12), num PC modesto. O foco é RAM, fps, estabilidade e defeitos de textura.
 
-## ⭐ Melhor versão até agora: ~15 fps no campo, sem frame gen (L12b)
+## ⭐ Melhor versão até agora (2026-12-03): Darner v2026.12.02.02, ~15 fps estáveis
 
-Esta é a configuração que recomendamos. Nada do que veio depois (L13–L17, incluindo frame gen) foi melhor.
+Duas opções, conforme a preferência: sem frame gen (D4, mais limpo) ou com FSR 3 2X (FG2, ~30 na tela).
+
+| | **D4: sem frame gen** | **FG2: com FSR 3 2X** |
+|---|---|---|
+| Código | Darner tag `v2026.12.02.02` (commit `fa84f7e6`), compilado do fonte | igual |
+| Configuração | [`config/darner-settings-recomendado.txt`](config/darner-settings-recomendado.txt) | [`config/darner-settings-fg.txt`](config/darner-settings-fg.txt) |
+| Upscaler | DLSS Performance (Series S, resolução interna 540), preset K | igual |
+| Limite de fps | 15 | 15 renderizados, ~30 na tela |
+| Textura | `DARNER_TEXTURE_QUALITY=high` | igual + `DARNER_TEX_PARK_LESS_MB=0` |
+| Quadros/seg (mediana / p10) | 16 / 15 | 15 / 12 (sessão curta, travadas só ao carregar) |
+| Segundos com quadro ≥1 s | 0.8% | 1.0% |
+| Placa / shared / commit | 8.6 / 2.6 / 21.4 GB | 8.5 / 3.2 / 21.7 GB |
+| Relato | "não notei bugs, personagem normal, jogo bem fluido" | estável; árvores e casas melhores que no FG1 |
+| Detalhes | [D1–D4](testes/D1-D4-darner-20261203.md) | [FG1–FG2](testes/FG1-FG2-darner-fsr3-20261203.md) |
+
+Memória virtual de **32–40 GB no SSD** continua obrigatória (ver [abaixo](#memória-virtual-swap-obrigatória-em-16-gib)).
+
+Defeitos que sobraram:
+
+- Pequenas travadas de RAM: o commit chega a ~21 GB num PC com 16 GB.
+- Travadas de ~1 s quando o jogo cria pipelines novas ou toca vídeo.
+- Na cidade ainda não foi medido com o Darner.
+
+## Como usar (Darner)
+
+**Requisitos:**
+
+- Windows 10/11 x64, CPU com AVX2, SSD.
+- GPU D3D12 com shader model 6.6 e mesh shaders.
+- **Seu próprio dump do jogo.** Nenhum arquivo do jogo vem aqui.
+
+1. **Memória virtual.** Configure o arquivo de paginação como em [Memória virtual](#memória-virtual-swap-obrigatória-em-16-gib) e **reinicie**.
+2. **Compile o Darner** (GPL-3). O repositório original `codefloe.com/TrustNo1/Darner` está fora do ar desde 2026-12-03 (404). Use uma cópia do fonte na tag `v2026.12.02.02` (commit `fa84f7e6168c9ec0b8e5245738456d5ddefcd138`):
+   ```powershell
+   cargo build --release --locked -p darner
+   ```
+   Precisa do Rust (fixado pelo `rust-toolchain.toml`) e do MSVC Build Tools com Windows SDK. O [`scripts/Compilar-Worktree.ps1`](scripts/Compilar-Worktree.ps1) mostra o ambiente usado aqui. O exe sai em `target\release\darner.exe`. Não use exes de link de chat sem conferir: compile do fonte.
+3. **Monte a pasta do jogo.** Ao lado do `game_scarlett_master.exe` do seu dump:
+   - copie o `darner.exe`;
+   - crie a pasta `VIctory-NVIDIA-data`;
+   - copie a configuração escolhida ([D4](config/darner-settings-recomendado.txt) ou [FG2](config/darner-settings-fg.txt)) para `VIctory-NVIDIA-data\darner-settings.txt`;
+   - copie [`scripts/VIctory-Pit-Stop.ps1`](scripts/VIctory-Pit-Stop.ps1) e [`scripts/VIctory-Pit-Stop.cmd`](scripts/VIctory-Pit-Stop.cmd) para a mesma pasta.
+4. **Abra o `VIctory-Pit-Stop.cmd`** e escolha o build `Darner - darner.exe`.
+   - Limite de FPS: **15**.
+   - Para FG2: aba "Frame gen e FPS", Frame generation **2X**, tipo **FSR 3**, MFG unlocker **desligado**.
+   - Clique em **Jogar**. O launcher grava as opções do menu em `victory-settings.txt` e as copia para o `darner-settings.txt`. As linhas fora do menu (`DARNER_TEXTURE_QUALITY`, `DARNER_TEX_PARK_LESS_MB`) ficam como estão.
+   - Na primeira vez com um exe novo, o Pit-Stop oferece compilar os shaders antes (10–15 min). Aceite.
+5. **Frame gen (FSR 3):** o Darner usa os arquivos da AMD em `VIctory-NVIDIA-data\amd-fidelityfx`. Se faltarem, ele pergunta se pode baixar do FidelityFX SDK da AMD (ou rode `darner get-fsr`). Confira a assinatura digital da AMD nas DLLs.
+6. **Opcional:** LOD menor pelo `settings.xml` do jogo ([`config/settings-xml-lod.md`](config/settings-xml-lod.md)). Ajudou no build anterior (N5) e ainda não foi medido com o Darner.
+7. **Antes de jogar:** feche navegador, Discord etc. Jogue no próprio PC: acesso remoto estraga a câmera do mouse e esconde o efeito do FG.
+
+**Para medir uma sessão:** `python scripts\analisar_log_darner.py VIctory-NVIDIA-data\logs\darner-play-<data>.log`. O script mostra quadros/seg, travadas, memória, alvo das texturas, FG e contagens de "no room".
+
+## Versão anterior: L12b (2026-11-29, ~15 fps no campo, sem frame gen)
 
 | | |
 |---|---|
 | Código | [`Higordelucca/VIctory-NVIDIA`](https://github.com/Higordelucca/VIctory-NVIDIA), branch `main` (commit `b878c6fc`) |
 | Configuração | [`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt), inteiro, **incluindo** o bloco final `VICTORY_NEW_BATCH=1`, `VICTORY_MEMORY_NO_WAIT=1`, `VICTORY_CARD_CPU_HEAP=1` |
 | Frame gen | **Desligado** (`VICTORY_MENU_FRAMEGEN=0`) |
-| Upscaler | DLSS **Balanced**, preset K (Performance foi pior, L13) |
+| Upscaler | DLSS **Balanced**, preset K |
 | Perfil | Series S |
-| Memória virtual | arquivo de paginação de **32–40 GB no SSD** (obrigatório, ver abaixo) |
 
-Resultado no PC de teste (RTX 2060 12 GB, 16 GiB de RAM):
+Resultado: ~15 fps no campo, ~11 na estrada, ~8 na cidade, com travadas. Defeitos: árvores brancas, rostos de NPC cinza, texturas atrasadas, animais e mapa piscando.
 
-- **Campo / praia:** ~15 fps, estável.
-- **Estrada:** ~11 fps.
-- **Cidade:** ~8 fps, com travadas, porque a RAM e a VRAM lotam.
-
-Defeitos que continuam: árvores brancas, rostos de NPC cinza, texturas atrasadas, animais e mapa piscando.
-
-## Como usar
-
-**Requisitos:** Windows 10/11 x64, CPU com AVX2, GPU D3D12 com shader model 6.6 e mesh shaders, **seu próprio dump do jogo** (nenhum arquivo do jogo vem aqui), SSD.
-
-1. **Memória virtual.** Configure o arquivo de paginação como explicado em [Memória virtual](#memória-virtual-swap-obrigatória-em-16-gib) e **reinicie**. Sem isso o jogo fica sem memória e fecha.
-2. **Compile o código:**
-   ```powershell
-   git clone https://github.com/Higordelucca/VIctory-NVIDIA
-   cd VIctory-NVIDIA
-   cargo build --release --locked -p victory
-   ```
-   Precisa do Rust (a versão é fixada pelo `rust-toolchain.toml`) e do MSVC Build Tools com Windows SDK. O executável sai em `target\release\victory.exe`.
-3. **Monte a pasta do jogo.** Ao lado do `game_scarlett_master.exe` do seu dump:
-   - copie o `victory.exe`;
-   - crie a pasta `VIctory-NVIDIA-data`;
-   - copie [`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt) para `VIctory-NVIDIA-data\victory-settings.txt`;
-   - para DLSS: os binários do NVIDIA Streamline em `VIctory-NVIDIA-data\nvidia-sdk\Streamline\bin\x64`.
-4. **Rode** com [`scripts/Jogar-VIctory-16gb.cmd`](scripts/Jogar-VIctory-16gb.cmd), colocado na mesma pasta.
-   - A primeira vez demora (até ~12 min) enquanto os shaders são preparados. Da segunda em diante, ~1 min até o mundo.
-5. **Antes de jogar:** feche navegador, Discord etc. Cada GB livre é menos paginação.
-
-> Os números acima foram medidos com o build de diagnóstico (`--profile diag --features diagnostics`). O build `--release` é o mesmo código sem a instrumentação, e deve ficar igual ou um pouco mais rápido.
+Uso: compilar `cargo build --release --locked -p victory`, copiar `victory.exe` e a configuração para `VIctory-NVIDIA-data\victory-settings.txt`, e rodar com [`scripts/Jogar-VIctory-16gb.cmd`](scripts/Jogar-VIctory-16gb.cmd). Os números foram medidos com o build de diagnóstico (`--profile diag --features diagnostics`).
 
 ## Código
 
-O código usado nos testes (base upstream `trustno1-coder/VIctory-NVIDIA` v2026.11.29.04 + diagnósticos) está em [`Higordelucca/VIctory-NVIDIA`](https://github.com/Higordelucca/VIctory-NVIDIA), branch `main`, commit `b878c6fc`. Nos testes o exe aparece como `victory-up-7d5d09c0`: é o mesmo código, antes de os autores dos commits serem trocados para o e-mail noreply. Build: `cargo build --release --locked -p victory` (diagnósticos: `--profile diag --features diagnostics`). Nenhum arquivo do jogo está incluso: é preciso o próprio dump.
+- **Atual:** Darner `v2026.12.02.02`, do autor original (TrustNo1), GPL-3. O repositório em codefloe ficou indisponível em 2026-12-03, então guarde uma cópia do fonte.
+- **Até 2026-12-01:** [`Higordelucca/VIctory-NVIDIA`](https://github.com/Higordelucca/VIctory-NVIDIA), branch `main`, commit `b878c6fc`. É a base upstream `trustno1-coder/VIctory-NVIDIA` v2026.11.29.04 mais diagnósticos; nos testes o exe aparece como `victory-up-7d5d09c0`.
+
+Nenhum arquivo do jogo está incluso.
 
 ## Hardware
 
 | Peça | Valor |
 |---|---|
 | GPU | RTX 2060 12 GB |
-| RAM | 16 GiB |
-| CPU | 16 threads |
+| RAM | 16 GiB (2×8 GB DDR4-2666) |
+| CPU | Ryzen 7 5700X (8 núcleos, 16 threads) |
 | Disco do jogo | SSD (E:) desde 2026-11-29 |
+
+## Resumo dos resultados (2026-12-02 a 2026-12-03)
+
+Daqui em diante o objetivo mudou: **estabilidade** (sem quedas) e depois frame gen. Os números do Darner vêm do log ([`scripts/analisar_log_darner.py`](scripts/analisar_log_darner.py)), sem os 2 primeiros minutos.
+
+| Teste | Build | O que mudou | fps med / p10 | Resultado |
+|---|---|---|---|---|
+| N3 | oficial 12.01.01-test | build oficial + flags L12b | 12 (parado) | −2.3 GB de RAM privada, texturas boas: nova base ([detalhes](testes/N3-N5-oficial-lod-20261202.md)) |
+| N4 | oficial | LOD 0.6 no `settings.xml` | cidade 10 | −46% draws parado |
+| N5 | oficial | LOD 0.35, grama 0.4 | cidade 14 / 9 | 0% ≤7 fps na cidade pequena |
+| S1–S3b | oficial | specular, mip bias, motion blur | 9–11 | cromado piscando não resolvido ([detalhes](testes/S1-S7-visual-estabilidade-20261202.md)) |
+| S5 | oficial | DLSS Performance (540) | 9 / 4 | 23% ≤7 fps: quedas são de RAM |
+| S6c | oficial | limite 12 | 12 / 4 | ritmo reto, mas travas de até 6.3 s (RAM) |
+| S7 | oficial | limite 12 + `TEX_PARK_CARD_MB=10400` | 12 / 9 | ≤7 fps 17% → 4% |
+| D1 | Darner | padrões, 540, limite 12 | 13 / 12 | "bem estável" ([detalhes](testes/D1-D4-darner-20261203.md)) |
+| D2 | Darner | Balanced 626, limite 30 | 15 / 11 | placa cheia: bugs de textura |
+| D3 | Darner | 540, limite 15 | 15 / 13 | melhor, ainda pisca |
+| **D4** | Darner | D3 + textura `high` | **16 / 15** | **melhor sem FG** |
+| FG1 | Darner | D4 + FSR 3 2X | 15 / 14 | estável, mas o alvo das texturas cai para 6.7 GB: árvores e casas ruins ([detalhes](testes/FG1-FG2-darner-fsr3-20261203.md)) |
+| **FG2** | Darner | FG1 + `TEX_PARK_LESS_MB=0` | 15 / 12 | **melhor com FG**: alvo ~9 GB, texturas melhores |
 
 ## Resumo dos resultados (2026-11-29)
 
@@ -129,40 +177,47 @@ Get-CimInstance Win32_PageFileUsage | ft Name,AllocatedBaseSize,CurrentUsage
 
 ## Configuração recomendada hoje
 
-[`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt). Pontos principais:
+Darner: [`config/darner-settings-recomendado.txt`](config/darner-settings-recomendado.txt) (sem FG) ou [`config/darner-settings-fg.txt`](config/darner-settings-fg.txt) (FSR 3 2X).
 
-- `VICTORY_MENU_FRAMEGEN=0`: com frame gen, a linha de espaço pras texturas cai pra 80% da VRAM e aparecem caras pretas e verdes.
-- `VICTORY_CARD_WINDOWS_MB=2048`: as janelas de memória do título vão pra VRAM, o que corta ~1–1.5 GB de RAM presa.
-- `VICTORY_DLSS_PRESET=k`: menos ghost.
-- Estimativas ambient ligadas (`VICTORY_AMBIENT=0.8`, `VICTORY_AMBIENT_SPECULAR=1`, `VICTORY_AMBIENT_AIR=1.5`): sem elas os interiores ficam pretos.
+- `DARNER_MENU_S_RES=540`: no perfil Series S, é a resolução interna que decide o modo do DLSS (720 Quality, 626 Balanced, 540 Performance). Mudar só `DARNER_MENU_DLSS` não faz nada.
+- `DARNER_MENU_FPS=15`: o limite segura o ritmo. Tirar o limite não dá mais fps neste PC, só mais variação.
+- `DARNER_TEXTURE_QUALITY=high`: libera ~1.4 GB da placa e acaba com os erros de placa cheia que viravam textura errada e personagem piscando.
+- Com FG: `DARNER_TEX_PARK_LESS_MB=0`. Sem isso o Darner desconta o FG duas vezes e deixa as texturas com só 6.7 GB.
+- `DARNER_DLSS_PRESET=k`: menos ghost.
+- Estimativas ambient ligadas (`DARNER_AMBIENT=0.8`, `DARNER_AMBIENT_SPECULAR=1`, `DARNER_AMBIENT_AIR=1.5`): sem elas os interiores ficam pretos.
+
+O perfil antigo (VIctory-NVIDIA até L12b) está em [`config/victory-settings-recomendado.txt`](config/victory-settings-recomendado.txt).
 
 ## O que se sabe
 
-1. **RAM:** só roda com swap grande (seção acima). No campo é estável. Na cidade a RAM e a VRAM lotam e o Windows pagina, e aí o fps cai para 1–8.
-2. **FPS (base upstream, L12b):** ~15 no campo, ~8 na cidade.
-   - Campo: o limite é a GPU. A placa fica ocupada 53 de cada 55 ms, e o trabalho das filas de compute do título roda em série (17–77 ms por quadro que poderiam ir em paralelo).
-   - Cidade: o limite é a memória (paginação).
-   - Em alguns quadros o limite é a CPU: `record: descriptor tables` 15–32 ms. É o próximo alvo de otimização (L14).
-   - Na base antiga (L10), o gargalo era a CPU na gravação das command lists (ver [`analises/gargalo-cpu-L10.md`](analises/gargalo-cpu-L10.md)).
-   - Baixar a resolução (DLSS Performance, L13) não ajudou.
-   - Frame gen 2x FSR3 (L17) só dobra o número no contador: o jogo de verdade cai para ~10 fps, continua travando e as texturas piscam por falta de VRAM.
-3. **Ghost e véu branco em interiores:** resolvidos no upstream (L11). O wave64 folding traduz o volumétrico `CS_TransmissionVolumetrics_VolumePortalsOnly`.
-4. **Tatuagem e rosto colorido, textura piscando:** texturas que o título reescreve na memória sem avisar ("changed after its upload with nothing to tell of it").
-5. **Defeitos visuais ainda abertos (L12b):** árvores com textura branca, rosto de NPC branco/cinza, texturas carregando tarde, animais e mapa piscando. Pioram com a memória cheia.
-6. **Medir fps sozinho engana (2026-12-01).** No mesmo save, o tráfego muda a cena de 2k a 7k draws por quadro. Compare **µs por draw** (ms por quadro ÷ draws). Use sempre o build release como base: o diag com `CALL_STATS` custa ~2.5 µs a mais por draw (L16a 17.7 × N1 15.2).
-7. **Shaders antes de jogar:** cada exe novo compila todos os shaders na primeira vez (10–15 min de tela preta dentro do jogo). Rode `victory.exe preload "<jogo>"` antes. O launcher local (Pit-Stop) agora faz isso sozinho quando a build é nova.
-8. **A base estava atrasada:** o upstream (`trustno1-coder/VIctory-NVIDIA`) ganhou mais de 2 000 commits desde 28/11, vários sobre esses mesmos problemas. O trabalho segue no branch `local/ram16-up` (port para o upstream).
+1. **RAM:** só roda com swap grande. Com o Darner o commit fica em ~21–22 GB (antes 25–29). As travadas longas são de RAM: na trava, CPU e GPU ficam paradas enquanto o Windows devolve a memória do jogo lendo do SSD (S6c).
+2. **FPS:** ~15 no campo com qualquer build. O limite é o custo por draw (CPU na gravação das command lists) e a GPU. Diminuir a resolução não dá mais fps em área cheia (L13, S5), mas o DLSS Performance deixa folga para um ritmo estável com limite de 15.
+3. **Placa cheia = texturas erradas.** Quando a placa passa do alvo ("no room" no log), as texturas atrasam, ficam pretas ou erradas e o personagem pisca (D2). A textura `high` (D4) resolve sem perda visível.
+4. **Frame gen (FSR 3 2X) na RTX 2060:**
+   - Com limite 15, mostra ~30 e se mantém estável (FG1/FG2).
+   - Não aumenta os quadros do jogo, e o atraso nos comandos aumenta.
+   - Precisa de `DARNER_TEX_PARK_LESS_MB=0`, senão as texturas grandes ficam de fora.
+   - O DLSS Frame Generation não roda na 2060. O "MFG unlocker" é um mod de terceiros, não testado aqui.
+5. **Cromado e metal piscando** (build oficial 12.01.01-test): reflexo com RT desligado (`BVH_MISS`) é só ruído, e o denoiser não converge a 8–12 fps. Specular, mip bias e motion blur não resolvem (S1–S3b).
+6. **LOD do jogo** pelo `settings.xml` (N5) corta draws e paginação na cidade. O jogo pode regravar o arquivo, então confira os valores antes de testar.
+7. **Medir fps sozinho engana.** O tráfego muda a cena de 2k a 7k draws por quadro. Compare µs por draw, ou use sessões longas pelo log (quadros/seg, p10, segundos com quadro ≥1 s).
+8. **Shaders antes de jogar:** cada exe novo compila todos os shaders na primeira vez (10–15 min). O Pit-Stop oferece o preload.
+9. **Acesso remoto** (Chrome Remote Desktop etc.) estraga o mouse da câmera, porque a ferramenta manda posição absoluta e o Darner recentraliza o cursor. Também perde teclas como Shift e Space. Use o PC, um controle, ou Moonlight/Sunshine ou Steam Remote Play.
+10. **Ghost e véu branco em interiores:** resolvidos no upstream (L11). O reflexo fantasma dos carros, que vinha de 3 wave64 não traduzidos, foi corrigido no Darner `v2026.12.02.02`.
 
 ## Estrutura
 
-- `testes/`: resumo de cada teste (picos, marcos, ocorrências relatadas).
+- `testes/`: resumo de cada teste.
 - `analises/`: análises de gargalo.
-- `config/`: perfil recomendado.
+- `config/`: perfis do Darner (D4, FG2), perfil antigo do VIctory-NVIDIA e LOD do `settings.xml`.
 - `scripts/`:
+  - `VIctory-Pit-Stop.ps1` / `.cmd`: launcher (WinForms). Escolhe build e opções do menu, sincroniza com o `darner-settings.txt`, oferece preload de shaders e abre o jogo;
+  - `analisar_log_darner.py`: resumo de uma sessão a partir do log do Darner;
+  - `Capturar-Sequencia.ps1`: grava uma sequência de quadros da tela quando o jogo está em primeiro plano e em gameplay (sem mexer na janela);
   - `Testar-RAM.ps1`: harness de teste com perfil isolado, monitor e resumo;
   - `Monitorar-Processo.ps1`: só o monitor (RAM, VRAM, paginação, fps do título), para jogos abertos por outro launcher;
   - `Compilar-Worktree.ps1`: build release/diag de qualquer worktree com o toolchain local;
-  - `Analisar-FX.py`, `draws_janela.py`, `mem_linhas.py`: fps e draws por quadro a partir dos logs, e tipos de linha de memória do log;
+  - `Analisar-FX.py`, `draws_janela.py`, `mem_linhas.py`: fps e draws por quadro a partir dos logs antigos, e tipos de linha de memória do log;
   - `build-*.sh`: build com o toolchain local;
   - `sym.ps1`: simbolização via dbghelp;
   - `tl_self.py`: análise da timeline.
