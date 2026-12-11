@@ -124,22 +124,16 @@ Todos os testes deste repositório rodaram nesta máquina. Levantado em 2026-12-
 | Peça | Valor |
 |---|---|
 | CPU | AMD Ryzen 7 5700X (8 núcleos, 16 threads, 3.4 GHz base) |
-| Placa-mãe | MSI B550M PRO-VDH WIFI (MS-7C95), BIOS 2.M0 (2025-03-19) |
 | RAM | 16 GiB: 2×8 GB TeamGroup UD4-2666 (DDR4-2666, dual channel) |
 | GPU | NVIDIA GeForce RTX 2060 **12 GB**, VBIOS 90.06.6a.00.9a, PCIe 3.0 x16 |
 | Driver NVIDIA | 621.47 (32.0.16.2147) |
 | Resizable BAR | **não** (BAR1 de 256 MiB): sem GPU upload heaps, por isso o `DARNER_HEAP_TWIN` não liga |
-| Monitor | C27M, 1920x1080 a 165 Hz (1440p só por DLDSR nos testes de 2K) |
-| SO | Windows 11 Pro 26H2 (build 26300), 64 bits |
 | Plano de energia | Alto desempenho |
-| Disco do sistema (C:) | SSD SATA Kingston A400 240 GB |
-| Disco do jogo (E:) | SSD SATA 480 GB (P4-480), desde 2026-11-29 |
-| Ferramentas, builds e pasta do larp (D:) | HD WD Blue 1 TB (WD10EZEX), 7200 rpm |
+| Disco do jogo | SSD SATA 480 GB, desde 2026-11-29 |
 | Memória virtual | E: 32 768–40 960 MB + C: 4 096–10 240 MB (ver [abaixo](#memória-virtual-swap-obrigatória-em-16-gib)) |
 
 Observações:
 
-- A pasta do larp (`Larp\cache` com os pipelines compilados) fica no HD (D:). As travadas ao entrar em área nova coincidem com gravações nesse cache; mover a pasta para o SSD (via `LARP_ROOT` no Pit-Stop) é um teste ainda não feito.
 - Os drivers NVIDIA 616–620 tinham um bug de sombra em degrau que o larp contorna; o 621.47 está fora dessa faixa.
 - Placas com menos de 10 GiB de VRAM ativam ajustes automáticos no larp (orçamento de streaming, alias pool) que não valem para esta 2060 de 12 GB.
 
