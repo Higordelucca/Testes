@@ -1,0 +1,33 @@
+diff --git a/crates/darner-gpu/src/frame.rs b/crates/darner-gpu/src/frame.rs
+index 45256e9..e95139c 100644
+--- a/crates/darner-gpu/src/frame.rs
++++ b/crates/darner-gpu/src/frame.rs
+@@ -139,9 +139,11 @@ const THIRTIETH: Duration = Duration::from_micros(33_333);
+ const FEW_IN_A_ROW: u64 = 30;
+ 
+ /// The interval after `few` frames in a row under the line, `fast` being
+-/// the one asked for.
++/// the one asked for. Menus and videos always get the title's own 30 a
++/// second, also when the world's interval asked for is longer (a cap under
++/// 30 fps on a slow PC: the menus were as slow as the world).
+ fn by_draws(few: u64, fast: Duration) -> Duration {
+-    if few >= FEW_IN_A_ROW { THIRTIETH.max(fast) } else { fast }
++    if few >= FEW_IN_A_ROW { THIRTIETH } else { fast }
+ }
+ 
+ /// At a present: the frame ran `draws` draws on the host. The clock ticks by
+@@ -750,9 +752,11 @@ mod tests {
+         assert_eq!(by_draws(u64::MAX / 2, sixty), THIRTIETH);
+         // Uncapped (0 or 1 ms): the videos still at 30.
+         assert_eq!(by_draws(FEW_IN_A_ROW, Duration::ZERO), THIRTIETH);
+-        // An interval longer than the title's is kept.
+-        let twentieth = Duration::from_millis(50);
+-        assert_eq!(by_draws(FEW_IN_A_ROW, twentieth), twentieth);
++        // An interval longer than the title's: the world's frames keep it,
++        // the menus get the title's 30 a second.
++        let fifteenth = Duration::from_micros(66_667);
++        assert_eq!(by_draws(0, fifteenth), fifteenth);
++        assert_eq!(by_draws(FEW_IN_A_ROW, fifteenth), THIRTIETH);
+     }
+ 
+     #[test]

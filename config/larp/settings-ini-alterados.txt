@@ -1,0 +1,14 @@
+[picture]
+resolution = 1920x1080
+frame_rate = 60
+reflex = boost
+[untested]
+lighting_quality = low
+particle_quality = low
+bvh_quality = low
+decal_quality = medium
+fur_display_quality = low
+rt_directional_shadows = low
+rt_local_shadows = low
+rt_lod_light_shadows = off
+rt_dynamic_shadows = off

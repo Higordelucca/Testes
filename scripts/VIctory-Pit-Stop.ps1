@@ -304,7 +304,80 @@ function Get-Exes {
             }
         }
     }
+    $larp = Join-Path $larpRaiz 'bin\larp.exe'
+    if (Test-Path -LiteralPath $larp -PathType Leaf) { $lista.Add(@('Teste - larp.exe (fork larp, compilado do fonte)', $larp)) }
     return $lista
+}
+
+# larp (fork Rust do VIctory, D:\Jogos\VIctory-tools\larp): outra CLI ("run <jogo> --execute") e
+# variáveis LARP_*. As escolhas de imagem do launcher viram LARP_* (fixas na sessão); o resto fica
+# no F10 do larp (settings.ini dele, em Larp\data). Ele compila os pipelines na própria janela,
+# então não há preload. O log (stdout+stderr) vai para Larp\logs\larp-play-<data>.log.
+# Pasta de execução do larp (bin\larp.exe, cache, data, logs, larp-extra.env). LARP_ROOT troca o caminho.
+$larpRaiz = if ($env:LARP_ROOT) { $env:LARP_ROOT } else { 'D:\Jogos\VIctory-tools\larp\Larp' }
+
+function Test-Larp([string]$exe) { return (Split-Path -Leaf $exe) -like 'larp*.exe' }
+
+function Get-LarpVars {
+    $vars = [ordered]@{
+        LARP_GAME_DIR  = $raiz
+        LARP_CACHE_DIR = Join-Path $larpRaiz 'cache'
+        LARP_DATA_DIR  = Join-Path $larpRaiz 'data'
+        LARP_DLSS_PATH = Join-Path $dados 'nvidia-sdk\Streamline\bin\x64'
+        LARP_FSR_PATH  = Join-Path $dados 'amd-fidelityfx'
+        LARP_NO_MODS   = '1'
+        LARP_LANGUAGE  = 'pt-BR'
+    }
+    $dlss = Get-Sel 'VICTORY_MENU_DLSS'
+    if ($dlss -eq 'off') {
+        $vars['LARP_UPSCALER'] = 'off'
+    } else {
+        $vars['LARP_UPSCALER'] = 'dlss'
+        # O larp não tem DLAA: nesse caso fica o modo dele (performance).
+        # LARP_UPSCALER_SCALE só aceita número (0.33 a 1.0; larp-hle settings.rs), não o nome do modo.
+        $escala = @{ quality = '0.667'; balanced = '0.58'; performance = '0.5' }
+        if ($escala.ContainsKey($dlss)) { $vars['LARP_UPSCALER_SCALE'] = $escala[$dlss] }
+        [int]$fg = 0
+        [void][int]::TryParse((Get-Sel 'VICTORY_MENU_FRAMEGEN'), [ref]$fg)
+        $vars['LARP_FRAME_GENERATION'] = if ($fg -le 1) { 'off' } else { '{0}x' -f [Math]::Min($fg, 4) }
+        $tipo = Get-Sel 'VICTORY_MENU_FG_TYPE'
+        if ($tipo -in @('dlss', 'fsr')) { $vars['LARP_FRAME_GENERATOR'] = $tipo }
+    }
+    # O larp só oferece 30, 40 e 60; outro limite fica com o do jogo.
+    $fps = Get-Sel 'VICTORY_MENU_FPS'
+    if ($fps -in @('30', '60')) { $vars['LARP_FRAME_RATE'] = $fps }
+    if ((Get-Sel 'VICTORY_FULLSCREEN') -eq '1') { $vars['LARP_DISPLAY_MODE'] = 'borderless' }
+    if ((Get-Sel 'VICTORY_MNK') -eq '1') { $vars['LARP_CONTROLS'] = 'mnk' }
+    # Extras de teste: Larp\larp-extra.env, linhas LARP_NOME=valor (# comenta). Vencem as de cima.
+    $extra = Join-Path $larpRaiz 'larp-extra.env'
+    if (Test-Path -LiteralPath $extra -PathType Leaf) {
+        foreach ($linha in [IO.File]::ReadAllLines($extra)) {
+            if ($linha -match '^\s*(LARP_[A-Z0-9_]+)\s*=\s*(.*?)\s*$') { $vars[$matches[1]] = $matches[2] }
+        }
+    }
+    return $vars
+}
+
+function Start-Larp([string]$exe) {
+    $console = if ((Get-Sel 'VICTORY_MENU_CONSOLE') -eq 'series-s') { 'series-s' } else { 'series-x' }
+    $pastaLogs = Join-Path $larpRaiz 'logs'
+    [void][IO.Directory]::CreateDirectory($pastaLogs)
+    $log = Join-Path $pastaLogs ('larp-play-{0}.log' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    $vars = Get-LarpVars
+    $cabecalho = @("# Pit-Stop $(Get-Date -Format s)", "# exe $exe", "# console $console") + @($vars.Keys | ForEach-Object { "# $_=$($vars[$_])" })
+    [IO.File]::WriteAllLines($log, [string[]]$cabecalho)
+    $psi = New-Object Diagnostics.ProcessStartInfo
+    $psi.FileName = $env:ComSpec
+    $psi.Arguments = '/c ""{0}" run "{1}" --execute --console {2} >> "{3}" 2>&1"' -f $exe, $jogo, $console, $log
+    $psi.WorkingDirectory = Split-Path -Parent $exe
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    foreach ($k in $vars.Keys) { $psi.EnvironmentVariables[$k] = [string]$vars[$k] }
+    $script:proc = [Diagnostics.Process]::Start($psi)
+    $bJogar.Enabled = $false
+    $dica.Text = "larp iniciado ($console). Log: $log"
+    $form.WindowState = 'Minimized'
+    $relogio.Start()
 }
 
 # ---------------- Janela ----------------
@@ -639,7 +712,7 @@ function Get-SelectedExe {
 }
 
 function Get-RunningGame {
-    Get-Process -Name 'victory*', 'game_scarlett_master' -ErrorAction SilentlyContinue
+    Get-Process -Name 'victory*', 'larp*', 'game_scarlett_master' -ErrorAction SilentlyContinue
 }
 
 function Update-Diagnostics {
@@ -778,6 +851,7 @@ $bJogar.Add_Click({
         if (-not $exe -or -not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Executável do build indisponível.' }
         if (-not (Test-Path -LiteralPath $jogo -PathType Leaf)) { throw "Executável do jogo indisponível em $jogo" }
         Save-LauncherChoices
+        if (Test-Larp $exe) { Start-Larp $exe; return }
         # Build novo neste VICTORY_HOME: os shaders saem todos durante o jogo (tela preta por
         # 10-15 min). "preload" faz isso antes, numa janela própria, e então inicia o jogo.
         # A marca vale por exe (hash) e driver; preload interrompido continua de onde parou.

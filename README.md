@@ -1,8 +1,44 @@
 Testes 16gb
 
-Diário de testes e ajustes para rodar o VIctory-NVIDIA, hoje chamado **Darner** (camada de compatibilidade Xbox Series → PC, Rust/D3D12), num PC modesto. O foco é RAM, fps, estabilidade e defeitos de textura.
+Diário de testes e ajustes para rodar o VIctory-NVIDIA, hoje chamado **Darner** (camada de compatibilidade Xbox Series → PC, Rust/D3D12), e o fork **larp**, num PC modesto. O foco é RAM, fps, estabilidade e defeitos de textura.
 
-## ⭐ Melhor versão até agora (2026-12-03): Darner v2026.12.02.02, ~15 fps estáveis
+## ⭐ Melhor versão até agora (2026-12-10): larp v1.3.1-rc.3 + XeFG 2X (LARP26b)
+
+| | **LARP26b** |
+|---|---|
+| Código | larp tag `v1.3.1-rc.3` (commit `e142346`), compilado do fonte ([`scripts/Compilar-Larp.ps1`](scripts/Compilar-Larp.ps1)). Oficial hoje: `git.larpcity.xyz/larpcity/larp` |
+| Configuração | [`config/larp/larp-extra.env`](config/larp/larp-extra.env) + [`config/larp/settings-ini-alterados.txt`](config/larp/settings-ini-alterados.txt) |
+| Saída / render | 1920x1080 / DLSS 0.667 (1280x720), preset M |
+| Frame gen | DLSS-G pedido pelo jogo, gerado pela Intel **XeFG 2X** via OptiScaler 0.9.5 ([`OptiScaler.ini`](config/larp/OptiScaler.ini)) + MFG Unlocker 1.7.3 + fakenvapi |
+| Jogo (`settings.ini`) | `frame_rate=60`, `reflex=boost`, RT do jogo ligado mas baixo, `rt_dynamic_shadows=off` |
+| Outros | `LARP_PIPELINE_WAIT_MS=8` (não espera pipeline gráfico novo mais de 8 ms) |
+| fps real do jogo (med / p10) | 16.1 / 13.2; ~30 na tela com o FG |
+| Ritmo | var95 10.2 ms, 0 travadas ≥400 ms em 13.5 min |
+| Relato | fluidez "parece 60", sem o ghost do MVFG, atraso menor com o fakenvapi; "gráficos perfeitos" desde o LARP23 |
+| Detalhes | [LARP1–LARP16](testes/LARP1-LARP16-larp-20261205-06.md), [LARP17–LARP28](testes/LARP17-LARP28-larp-20261206-10.md) |
+
+Por que larp e não Darner: na mesma faixa de draws, o larp gasta 6–14 ms de CPU por quadro contra 48–66 ms do Darner, e roda com o RT do jogo ligado. No Darner a cidade fica em 12–13 fps com qualquer config ([D6–V4](testes/D6-V4-T1-darner-v20261204-20261205.md)). O limite agora é a GPU: em 8–10k draws a RTX 2060 fica a 100% e o fps real cai para 12–14.
+
+Defeitos que sobraram:
+
+- Cena pesada (8–10k draws) a 12–14 fps reais: limite da placa.
+- Travadas de ~1 s ao entrar em área nova, quando pipelines nunca vistos são compilados. Diminuem conforme o cache enche.
+- Versões novas que mudam o tradutor recompilam tudo (~30 min com `LARP_PRELOAD_THREADS=max`).
+
+## Como usar (larp)
+
+**Requisitos:** os mesmos do Darner (abaixo), mais o seu próprio dump do jogo. Nenhum arquivo do jogo vem aqui.
+
+1. **Memória virtual** de 32–40 GB no SSD ([abaixo](#memória-virtual-swap-obrigatória-em-16-gib)).
+2. **Compile o larp** (GPL-3) do fonte na tag `v1.3.1-rc.3`: `cargo build --release --locked -p larp`. Precisa do DXC (`Microsoft.Direct3D.DXC` do NuGet) na variável `DXC` e do D3D12 Agility SDK; o [`scripts/Compilar-Larp.ps1`](scripts/Compilar-Larp.ps1) mostra o ambiente usado aqui. Copie `target\release\larp.exe` e `target\shader-replace\` para `Larp\bin`. **Não rode `larp.exe` pronto de link.**
+3. **Pasta do larp** (padrão `D:\Jogos\VIctory-tools\larp\Larp`, ou defina `LARP_ROOT`): `bin\` (exe, shader-replace, D3D12 Agility), `cache\`, `data\`, `logs\` e o [`larp-extra.env`](config/larp/larp-extra.env).
+4. **Perfil NVIDIA** do exe: rode uma vez, como administrador, `larp.exe nv-profile --mb 2048`.
+5. **XeFG (opcional, recomendado):** em `Larp\bin`, ponha o `OptiScaler.dll` do release oficial 0.9.5 como `dxgi.dll`, o [`OptiScaler.ini`](config/larp/OptiScaler.ini), as `libxess*.dll` e `libxell.dll` do mesmo pacote, o `fakenvapi.dll` + [`fakenvapi.ini`](config/larp/fakenvapi.ini) e o MFG Unlocker 1.7.3 como `winmm.dll`. Confira os hashes dos releases. Sem XeFG, use `LARP_FRAME_GENERATOR=mvfg` no `larp-extra.env`.
+6. **Abra o [`VIctory-Pit-Stop.cmd`](scripts/VIctory-Pit-Stop.cmd)** e escolha `Teste - larp.exe`. O Pit-Stop passa as escolhas como variáveis `LARP_*`; as linhas do `larp-extra.env` vencem. Na primeira vez o larp compila os pipelines na própria janela (o jogo só aceita comandos quando a fila acaba).
+7. **No jogo:** F10 abre o menu do larp (grava em `Larp\data\<título>\settings.ini`). Ajuste os valores de [`settings-ini-alterados.txt`](config/larp/settings-ini-alterados.txt). **Não volte `frame_rate` e `reflex` para o padrão**: com 30 e Reflex normal o jogo parece travado.
+8. **Medir:** `python scripts\analisar_log_larp.py Larp\logs\larp-play-<data>.log` (fps real por faixa de draws e ritmo).
+
+## Versão anterior: Darner v2026.12.02.02 (2026-12-03), ~15 fps estáveis
 
 Duas opções, conforme a preferência: sem frame gen (D4, mais limpo) ou com FSR 3 2X (FG2, ~30 na tela).
 
@@ -73,7 +109,8 @@ Uso: compilar `cargo build --release --locked -p victory`, copiar `victory.exe` 
 
 ## Código
 
-- **Atual:** Darner `v2026.12.02.02`, do autor original (TrustNo1), GPL-3. O repositório em codefloe ficou indisponível em 2026-12-03, então guarde uma cópia do fonte.
+- **Atual (melhor):** larp `v1.3.1-rc.3` (commit `e142346`), GPL-3, oficial em `git.larpcity.xyz/larpcity/larp` (antes `github.com/gamingwithhomie/larp`). O servidor tem tags de forks de terceiros com nomes parecidos: use só a linha de releases oficial.
+- **Darner:** `v2026.12.04.01` (commit `9b288a7`) + [patch dos menus a 30](patches/darner-menu30.patch); antes `v2026.12.02.02`. Do autor original (TrustNo1), GPL-3. O repositório em codefloe ficou indisponível em 2026-12-03, então guarde uma cópia do fonte.
 - **Até 2026-12-01:** [`Higordelucca/VIctory-NVIDIA`](https://github.com/Higordelucca/VIctory-NVIDIA), branch `main`, commit `b878c6fc`. É a base upstream `trustno1-coder/VIctory-NVIDIA` v2026.11.29.04 mais diagnósticos; nos testes o exe aparece como `victory-up-7d5d09c0`.
 
 Nenhum arquivo do jogo está incluso.
@@ -86,6 +123,31 @@ Nenhum arquivo do jogo está incluso.
 | RAM | 16 GiB (2×8 GB DDR4-2666) |
 | CPU | Ryzen 7 5700X (8 núcleos, 16 threads) |
 | Disco do jogo | SSD (E:) desde 2026-11-29 |
+
+## Resumo dos resultados (2026-12-03 a 2026-12-10)
+
+Darner pelo log ([`analisar_log_darner.py`](scripts/analisar_log_darner.py), quadros renderizados). larp pelo log ([`analisar_log_larp.py`](scripts/analisar_log_larp.py), fps real do jogo, sem os quadros gerados).
+
+| Teste | Build | O que mudou | fps med / p10 | Resultado |
+|---|---|---|---|---|
+| FG3 | Darner 02.02 | FG2 + LOD N5 | 15 / 14 | melhor com FG na 02.02 ([detalhes](testes/FG3-FG6-darner-20261203.md)) |
+| FG4 | Darner 02.02 | + `DARNER_WATER_LIGHT=1` | 15 / 12 | água bonita; travada de 34 s de RAM na cidade |
+| FG5–FG6 | Darner 02.02 / 03.01 | limite 12 + menus a 30 (patch) | — | sem resultado registrado |
+| D6 | Darner 04.01 | D4 sem FG | 15 / 13 | mais estável; placa 5.7 GB ([detalhes](testes/D6-V4-T1-darner-v20261204-20261205.md)) |
+| FG3' | Darner 04.01 | D6 + FSR 3 2X + mip bias auto-soft | 15 / 13 | 0 quadros ≥1 s |
+| V1 / V2 | Darner 04.01 | textura full / 626 Balanced | 13 / 11, 12 / 8 | reprovados: CPU e placa no limite |
+| V3–V3b, B0 | Darner 04.01 | sem DOF, nitidez, rota fixa | cidade 13 / 10 | **V3b = melhor Darner** ([config](config/darner-settings-v3b.txt)); nenhuma opção visual muda a estabilidade |
+| R1 / V4 / T1 | Darner | config FG4 / park 0 / heap twin | cidade 13 | empate; heap twin precisa de Resizable BAR |
+| LARP2 | larp inicial | DLSS 0.5, FSR FG 2X | 16.6 / 6.2 | 6–8k draws 17.7 fps vs 13.3 do V3b, com RT ligado ([detalhes](testes/LARP1-LARP16-larp-20261205-06.md)) |
+| LARP3–LARP5 | larp 1.1.6 | wait 8 ms / FG off | 15–20 | FSR FG com ghost e atraso; sem FG "parece travado" |
+| LARP6 / LARP9 | larp 1.1.6 / 1.1.8 | MVFG 2X | 16.6 / 13.6, 20.4 / 14.6 | ritmo regular; ghost em volta do personagem = MVFG |
+| LARP14 | larp 1.1.10 | `frame_rate=60` + `reflex=boost` | 20.5 / 15.8 | var95 3.8 ms: melhor ritmo |
+| LARP16 | larp 1.1.10 | `rt_dynamic_shadows=off` | 15.4 (pesada) | "mais estável, ghost bem menor" |
+| LARP18–LARP20 | larp 1.1.12 | 2K, preset K, ultra perf | 15–17 | 2K mais bonito mas trava; K e ultra perf sem ganho ([detalhes](testes/LARP17-LARP28-larp-20261206-10.md)) |
+| LARP22–LARP25 | larp 1.2.3 a 1.3.1-rc.1 | 1080p, DLSS 0.667 | 16–18.5 | LARP23 "gráficos perfeitos"; LOD/volumetria/GI baixos sem ganho |
+| LARP26 | larp 1.3.1-rc.3 | **XeFG 2X** (OptiScaler) | 16.6 / 14.0 | sem ghost, "parece 60" |
+| **LARP26b** | larp 1.3.1-rc.3 | + fakenvapi | 16.1 / 13.2 | **base atual**: atraso menor |
+| LARP27 / LARP28 | larp 1.3.1-rc.3 | DLSS 0.77 / 2K DLDSR | 15.6, 15.0 | rejeitados |
 
 ## Resumo dos resultados (2026-12-02 a 2026-12-03)
 
@@ -177,7 +239,17 @@ Get-CimInstance Win32_PageFileUsage | ft Name,AllocatedBaseSize,CurrentUsage
 
 ## Configuração recomendada hoje
 
-Darner: [`config/darner-settings-recomendado.txt`](config/darner-settings-recomendado.txt) (sem FG) ou [`config/darner-settings-fg.txt`](config/darner-settings-fg.txt) (FSR 3 2X).
+larp (melhor): [`config/larp/`](config/larp/), ver [Como usar (larp)](#como-usar-larp).
+
+- `LARP_UPSCALER_SCALE=0.667` em 1080p: render 1280x720. 0.5 fica pixelado; 0.77 e 2K custam fps sem resolver.
+- `frame_rate=60` e `reflex=boost` no `settings.ini`: sem isso o jogo "parece travado".
+- `rt_dynamic_shadows=off`: menos ghost e mais estável.
+- `LARP_PIPELINE_WAIT_MS=8`: corta as travadas de pipeline refeito do disco.
+- FG: XeFG 2X (OptiScaler) > MVFG (`LARP_FRAME_GENERATOR=mvfg`, ghost em volta do personagem) > FSR.
+
+Darner na `v2026.12.04.01`: [`config/darner-settings-v3b.txt`](config/darner-settings-v3b.txt) (V3b: 540 Performance, limite 15, FSR 3 2X, `DARNER_MIP_BIAS=auto-soft`, `DARNER_NO_DOF=1`), com o patch [`patches/darner-menu30.patch`](patches/darner-menu30.patch) e `DARNER_FRAME_INTERVAL_DRAWS=500` para os menus a 30.
+
+Darner na `v2026.12.02.02`: [`config/darner-settings-recomendado.txt`](config/darner-settings-recomendado.txt) (sem FG) ou [`config/darner-settings-fg.txt`](config/darner-settings-fg.txt) (FSR 3 2X).
 
 - `DARNER_MENU_S_RES=540`: no perfil Series S, é a resolução interna que decide o modo do DLSS (720 Quality, 626 Balanced, 540 Performance). Mudar só `DARNER_MENU_DLSS` não faz nada.
 - `DARNER_MENU_FPS=15`: o limite segura o ritmo. Tirar o limite não dá mais fps neste PC, só mais variação.
@@ -204,15 +276,23 @@ O perfil antigo (VIctory-NVIDIA até L12b) está em [`config/victory-settings-re
 8. **Shaders antes de jogar:** cada exe novo compila todos os shaders na primeira vez (10–15 min). O Pit-Stop oferece o preload.
 9. **Acesso remoto** (Chrome Remote Desktop etc.) estraga o mouse da câmera, porque a ferramenta manda posição absoluta e o Darner recentraliza o cursor. Também perde teclas como Shift e Space. Use o PC, um controle, ou Moonlight/Sunshine ou Steam Remote Play.
 10. **Ghost e véu branco em interiores:** resolvidos no upstream (L11). O reflexo fantasma dos carros, que vinha de 3 wave64 não traduzidos, foi corrigido no Darner `v2026.12.02.02`.
-
+11. **Darner: o limite é a CPU por draw.** O preparo do host cresce com os draws (4k = 39 ms, 12k = 112 ms); para 15 fps cabem ~6k. Na mesma faixa de draws nenhuma opção visual mudou o preparo (D6–V4). Compare sempre pela mesma rota e pela mesma faixa de draws.
+12. **larp: CPU muito mais leve, GPU no limite.** Preparo de 6–14 ms na mesma faixa. Em 8–10k draws a RTX 2060 fica a 100%: 12–14 fps reais com qualquer config.
+13. **Frame gen a 15–20 fps de base:** qualquer FG faz ghost em volta do personagem e do carro. XeFG (via OptiScaler) foi o único sem ghost percebido; FSR é o pior em fps e ritmo.
+14. **Números × sensação:** o LARP22 teve os melhores números e foi rejeitado. Reporte o ritmo por quadro (var95, p99 por janela, travadas ≥1 s), não só o fps médio, e decida pelo que quem joga sente.
 ## Estrutura
 
 - `testes/`: resumo de cada teste.
 - `analises/`: análises de gargalo.
-- `config/`: perfis do Darner (D4, FG2), perfil antigo do VIctory-NVIDIA e LOD do `settings.xml`.
+- `config/`: perfis do Darner (D4, FG2, V3b), perfil antigo do VIctory-NVIDIA e LOD do `settings.xml`.
+  - `config/larp/`: config atual do larp (LARP26b): `larp-extra.env`, linhas alteradas do `settings.ini`, `OptiScaler.ini`, `fakenvapi.ini`.
+- `patches/darner-menu30.patch`: menus e vídeos a 30 fps com limite do mundo menor (Darner `frame.rs`).
 - `scripts/`:
-  - `VIctory-Pit-Stop.ps1` / `.cmd`: launcher (WinForms). Escolhe build e opções do menu, sincroniza com o `darner-settings.txt`, oferece preload de shaders e abre o jogo;
+  - `VIctory-Pit-Stop.ps1` / `.cmd`: launcher (WinForms). Escolhe build e opções do menu, sincroniza com o `darner-settings.txt`, oferece preload de shaders e abre o jogo. Também abre o larp (`Larp\bin\larp.exe`, pasta trocável por `LARP_ROOT`), passando as escolhas como `LARP_*` mais o `larp-extra.env`;
   - `analisar_log_darner.py`: resumo de uma sessão a partir do log do Darner;
+  - `prep_por_draws_darner.py`: preparo do host por faixa de draws no log do Darner;
+  - `analisar_log_larp.py`: fps real por faixa de draws e ritmo de quadros no log do larp;
+  - `Compilar-Darner.ps1`, `Compilar-Larp.ps1`: build release do Darner e do larp com o toolchain local;
   - `Capturar-Sequencia.ps1`: grava uma sequência de quadros da tela quando o jogo está em primeiro plano e em gameplay (sem mexer na janela);
   - `Testar-RAM.ps1`: harness de teste com perfil isolado, monitor e resumo;
   - `Monitorar-Processo.ps1`: só o monitor (RAM, VRAM, paginação, fps do título), para jogos abertos por outro launcher;
