@@ -282,13 +282,6 @@ function Get-Exes {
     $lista = New-Object System.Collections.Generic.List[object]
     $rel = Join-Path $raiz 'victory.exe'
     if (Test-Path -LiteralPath $rel -PathType Leaf) { $lista.Add(@('Release oficial - victory.exe', $rel)) }
-    # Darner (VIctory-NVIDIA renomeado): darner.exe ao lado do jogo ou em VIctory-NVIDIA-data\bin.
-    $darner = Join-Path $raiz 'darner.exe'
-    if (Test-Path -LiteralPath $darner -PathType Leaf) { $lista.Add(@('Darner - darner.exe', $darner)) }
-    $binDados = Join-Path $dados 'bin'
-    if (Test-Path -LiteralPath $binDados -PathType Container) {
-        Get-ChildItem -LiteralPath $binDados -Filter 'darner*.exe' -File | ForEach-Object { $lista.Add(@("Darner - $($_.Name)", $_.FullName)) }
-    }
     $base = Join-Path $dados 'bin\victory-ssd.exe'
     if (Test-Path -LiteralPath $base -PathType Leaf) { $lista.Add(@('Build base (RAM) - victory-ssd.exe', $base)) }
     $diag = Join-Path $dados 'bin\victory-diagnostico.exe'

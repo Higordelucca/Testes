@@ -63,7 +63,9 @@ Defeitos que sobraram:
 - Travadas de ~1 s quando o jogo cria pipelines novas ou toca vídeo.
 - Na cidade ainda não foi medido com o Darner.
 
-## Como usar (Darner)
+## Como usar (Darner, fora de uso)
+
+O Darner não é mais usado aqui (2026-12-11): o Pit-Stop do repositório não lista mais o `darner.exe`. Para seguir os passos abaixo, use o `scripts/VIctory-Pit-Stop.ps1` do commit `02567d0`.
 
 **Requisitos:**
 
